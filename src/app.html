@@ -577,6 +577,10 @@ html:has(body.dark-ui){background:#0E0E10}
 .rad-row .ib{width:36px;height:36px}
 .rad-add .chip svg{width:16px;height:16px}
 body.no-tools .fbar.fc{display:none}
+#bTutor{width:auto;display:inline-flex;flex-direction:row;align-items:center;padding:0 12px 0 9px;gap:6px;background:#8E5CF6;color:#fff;border-radius:12px;font-weight:600;font-size:14px}
+#bTutor span{white-space:nowrap}
+@media (max-width:560px){#bTutor span{display:none}#bTutor{padding:0 9px}}
+.qa-math{border:2px solid #8E5CF6}
 body.no-pal #vpal{display:none!important}
 /* čistá obrazovka: žádné lišty, jen malé plovoucí tlačítko (lze přesunout) */
 body.zen #editor .fbar{display:none}
@@ -2553,6 +2557,7 @@ function renderLib(){
   tt.innerHTML=title;
   if(!q){if(LV.view==='trash'){if(list.length)qk.append(qa('trash','Vysypat koš','var(--danger)',emptyTrash,'danger'));}
     else qk.append(qa('quick','Rychlá poznámka','#F5C518',quickNote),qa('book','Sešit','#3EC3DB',newNotebook),qa('table','Tabulka (Excel)','#2FA36B',newSheetDoc),qa('down','Importovat soubor','var(--accent-2)',importAny),qa('folderPlus','Nová složka','var(--accent)',()=>editFolder()));
+      if(LV.view==='all')qk.prepend(qa('cap','Procvičování matematiky','#8E5CF6',openMathPractice,'qa-math'));
       if(LV.view==='folder')qk.prepend(qa('plus','Přidat sem sešity','var(--accent)',()=>pickInto('folder',LV.folder)));
       else if(/^cat:/.test(LV.view))qk.prepend(qa('plus','Přidat sešity do kategorie','var(--accent)',()=>pickInto('cat',LV.view.slice(4))));}
   sortNbs(list);folders.sort((a,b)=>a.name.localeCompare(b.name,'cs'));
@@ -2679,6 +2684,12 @@ async function quickNote(){
   await DB.put(n);notebooks.push(n);openNotebook(n);
 }
 function importAny(){pdfInto=false;$('#fPdf').click();}
+/* Doučování: jeden sešit „Matematika – procvičování“ (čtverečky); otevře ho a rovnou panel doučování. */
+async function openMathPractice(){
+  let n=liveNbs().find(x=>x.tutor)||liveNbs().find(x=>x.title==='Matematika – procvičování');
+  if(!n){n={id:uid(),title:'Matematika – procvičování',tutor:true,cover:'#8E5CF6',folder:null,cat:null,fav:true,created:Date.now(),updated:Date.now(),pages:[newPage('math',S.paper,false)]};await DB.put(n);notebooks.push(n);}
+  openNotebook(n);setTimeout(()=>tutOpen(),250);
+}
 async function newNotebook(){
   const pl=currentPlace();
   const st={tpl:S.tpl,paper:S.paper,cover:COVERS[notebooks.length%COVERS.length],cat:pl.cat,land:false,folder:pl.folder};
@@ -5382,7 +5393,7 @@ function offlineInfo(){
 }
 /* ---------- propojení UI ---------- */
 let pdfInto=false;
-[['bBack','back'],['bPages','grid'],['bUndo','undo'],['bRedo','redo'],['bImage','image'],['bRuler','ruler'],['bAddPg','plus'],['bFinger','hand'],['bMore','more'],['bTutor','cap'],['bMarks','star'],['bPagesClose','close'],['bSide','sidebar'],['bLibAdd','plus'],['bLibMore','more']].forEach(([id,i])=>{$('#'+id).innerHTML=ic(i);});
+[['bBack','back'],['bPages','grid'],['bUndo','undo'],['bRedo','redo'],['bImage','image'],['bRuler','ruler'],['bAddPg','plus'],['bFinger','hand'],['bMore','more'],['bMarks','star'],['bPagesClose','close'],['bSide','sidebar'],['bLibAdd','plus'],['bLibMore','more']].forEach(([id,i])=>{$('#'+id).innerHTML=ic(i);});
 $('#bAddPage').innerHTML=ic('plus')+'Přidat stránku';
 document.querySelectorAll('[data-tool]').forEach(b=>{b.innerHTML=ic(b.dataset.tool);onLong(b,()=>openToolOptions(b.dataset.tool,b));b.onclick=()=>{if(T.tool===b.dataset.tool)openToolOptions(T.tool,b);else setTool(b.dataset.tool);};});
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
@@ -5396,7 +5407,7 @@ $('#bPages').onclick=()=>togglePanel(!pagesOpen());$('#bPagesClose').onclick=()=
 $('#bGrid').innerHTML=ic('grid');$('#bGrid').onclick=openPageGrid;
 $('#bMarks').onclick=()=>{marksOnly=!marksOnly;$('#bMarks').setAttribute('aria-pressed',String(marksOnly));renderPanel();};
 $('#bAddPage').onclick=()=>addPage();
-$('#bMore').onclick=e=>moreMenu(e.currentTarget);$('#bTutor').onclick=tutToggle;
+$('#bMore').onclick=e=>moreMenu(e.currentTarget);$('#bTutor').innerHTML=ic('cap')+'<span>Matika</span>';$('#bTutor').onclick=tutToggle;
 $('#bBack').onclick=closeNotebook;zenBtnInit();
 $('#bSide').onclick=()=>{LV.side=!LV.side;saveLV();renderLib();};
 $('#bLibAdd').onclick=e=>menuPop(e.currentTarget,[['quick','Rychlá poznámka',quickNote],['book','Nový sešit',newNotebook],['table','Nová tabulka (Excel)',()=>newSheetDoc()],['folderPlus','Nová složka',()=>editFolder()],['tag','Nová kategorie',()=>editCategory()],'-',['down','Importovat PDF, Excel nebo zálohu',importAny]]);
