@@ -4659,6 +4659,8 @@ function tutSave(){try{store.set('tutor',{mode:TUT.mode,msgs:TUT.msgs.slice(-60)
 function tutPool(){const m=TUT.mode;if(TUT_TOPICS.some(t=>t[0]===m))return [m];return TUT_TOPICS.filter(t=>m==='zk'||t[2]==='z2').map(t=>t[0]);}
 function tutPick(){const pool=tutPool();const w=pool.map(id=>{const p=TUT.prog[id]||{};return ((p.bad||0)+1.5)/((p.ok||0)+1);});
   let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i];}return pool[0];}
+/* Doučování běží na Sonnetu (na přání uživatele, ne Opus); kdyby nebyl k dispozici, platforma použije běžnou úroveň. */
+const TUT_MODEL={model:'claude-sonnet-5-5',modelTier:'default'};
 function tutToggle(){const p=$('#tutor');if(p&&p.classList.contains('open'))tutClose();else tutOpen();}
 function tutClose(){const p=$('#tutor');if(!p)return;p.classList.remove('open');tutRoom(false);clearTimeout(p._t);p._t=setTimeout(()=>{if(!p.classList.contains('open'))p.hidden=true;},300);}
 async function tutOpen(){
@@ -4796,7 +4798,7 @@ async function tutNew(fromBank){
   const ex=TUT_BANK.filter(b=>b[0]===topic).sort(()=>Math.random()-0.5).slice(0,3).map(b=>'- '+b[1]+'  (výsledek '+b[2]+')').join('\n');
   const d=tutPush({r:'a',t:'Vymýšlím příklad – '+tutTopic(topic)+'…'});tutBusy=new AbortController();tutButtons();
   try{
-    const r=await sf.json(`Jsi doučovatel matematiky (VŠ, Matematika 2). Kontext ze cvičení studenta:\n${TUT_KB}\n\nVymysli JEDEN NOVÝ příklad na téma „${tutTopic(topic)}“ v obtížnosti 2. zápočtu / zkoušky. Ať je podobný typům ze cvičení, ale ne stejný. Vzory ze cvičení:\n${ex||'(bez vzorů)'}\nPříklad musí mít rozumně spočitatelný, „hezký“ výsledek. Spočítej ho sám pečlivě dvakrát a ověř.\nVrať JSON objekt: {"zadani": "zadání v češtině, matematika v LaTeXu mezi $…$", "text": "totéž zadání jako prostý text s Unicode symboly (∬ ∭ ∫ ∮ √ ² ³ ≤ ≥ π φ ρ ∈ ⟨ ⟩ ·), bez LaTeXu, nejvýš 3 řádky – vloží se na stránku", "vysledek": "výsledek v LaTeXu", "postup": "stručný referenční postup ve 3–6 krocích (meze, Jakobián, mezivýsledky), LaTeX"}`,{modelTier:'complex',signal:tutBusy.signal});
+    const r=await sf.json(`Jsi doučovatel matematiky (VŠ, Matematika 2). Kontext ze cvičení studenta:\n${TUT_KB}\n\nVymysli JEDEN NOVÝ příklad na téma „${tutTopic(topic)}“ v obtížnosti 2. zápočtu / zkoušky. Ať je podobný typům ze cvičení, ale ne stejný. Vzory ze cvičení:\n${ex||'(bez vzorů)'}\nPříklad musí mít rozumně spočitatelný, „hezký“ výsledek. Spočítej ho sám pečlivě dvakrát a ověř.\nVrať JSON objekt: {"zadani": "zadání v češtině, matematika v LaTeXu mezi $…$", "text": "totéž zadání jako prostý text s Unicode symboly (∬ ∭ ∫ ∮ √ ² ³ ≤ ≥ π φ ρ ∈ ⟨ ⟩ ·), bez LaTeXu, nejvýš 3 řádky – vloží se na stránku", "vysledek": "výsledek v LaTeXu", "postup": "stručný referenční postup ve 3–6 krocích (meze, Jakobián, mezivýsledky), LaTeX"}`,{...TUT_MODEL,signal:tutBusy.signal});
     if(!r||!r.zadani)throw {code:'bad'};
     TUT.cur={topic,zadani:String(r.zadani),text:String(r.text||r.zadani).replace(/\$/g,''),vysledek:String(r.vysledek||''),postup:String(r.postup||''),src:'nový',id:uid()};
     TUT.msgs.pop();if(d)d.remove();tutPush({r:'a',task:tutTopic(topic),t:'**Zadání:** '+TUT.cur.zadani});
@@ -4853,7 +4855,7 @@ async function tutAct(kind,text){
   if(msgs[msgs.length-1].role==='user')msgs[msgs.length-1].content+='\n\n'+fin;else msgs.push({role:'user',content:fin});
   const m={r:'a',t:'…'};const d=tutPush(m);tutBusy=new AbortController();tutButtons();let last=0;
   try{
-    const r=await sf(msgs,{images:img?[img]:undefined,modelTier:kind==='chat'?'default':'complex',signal:tutBusy.signal,cache:false,
+    const r=await sf(msgs,{images:img?[img]:undefined,...TUT_MODEL,signal:tutBusy.signal,cache:false,
       onText:({text})=>{m.t=text||'…';const now=performance.now();if(d&&now-last>120){last=now;tutFill(d,{r:'a',t:m.t.replace(/\n?\s*STAV:.*$/i,'')});const b=$('#tBody');if(b)b.scrollTop=b.scrollHeight;}}});
     let t=(r&&r.text)||m.t||'';const st=t.match(/STAV:\s*(OK|CHYBA|ROZPRACOV[AÁ]NO)\s*$/i);
     if(st){t=t.replace(/\n?\s*STAV:.*$/i,'').trim();m.st=st[1].toUpperCase().startsWith('ROZPR')?'WIP':st[1].toUpperCase();
