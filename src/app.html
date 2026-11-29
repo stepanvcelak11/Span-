@@ -4427,7 +4427,7 @@ function openHelp(){
   modal('Jak ovládat Span',b=>{b.innerHTML=`<ul class="help">
 <li><b>Kolečko nástrojů:</b> přiložte pero a chvíli ho nechte stát. Kolem hrotu se objeví kolečko – přejeďte perem na nástroj, barvu nebo tloušťku a zvedněte. Boční tlačítko pera otevře kolečko okamžitě.</li>
 <li><b>Čistá obrazovka:</b> dvojklep prstem (nebo klávesa F, nebo ⋯ → Čistá obrazovka) skryje všechny lišty. Zůstane jen malé průhledné tlačítko – tažením ho přesunete, klepnutím otevřete <i>panel ovládání</i> s nástroji, barvami, tloušťkami, stránkami a nastavením. Panel jde dát i do kolečka nebo na boční tlačítko pera (Nastavení → Ovládání perem).</li>
-<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na 2. zápočet a zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Zápočet / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai.</li>
+<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na 2. zápočet a zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Zápočet / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai.</li>
 <li><b>Písmeno = nástroj:</b> napište samostatné velké písmeno a pero na konci chvilku podržte – <b>G</b> guma, <b>F</b> fix (stačí i obrácené L „Γ“ – F bez prostřední čárky), <b>L</b> laso, <b>P</b> pero, <b>Z</b> zvýrazňovač, <b>T</b> text (stačí i L hlavou dolů a zrcadlově „┐“). Písmeno zmizí. Přiřazení změníte v Nastavení → Ovládání perem.</li>
 <li><b>Stránky na šířku:</b> pod poslední stránkou jsou tlačítka Přidat stránku / Na šířku; otočení stávající stránky je v ⋯.</li>
 <li><b>Přesný tvar:</b> nakreslete kruh, čáru, obdélník nebo trojúhelník a na konci pero podržte – tah se srovná.</li>
@@ -4737,7 +4737,7 @@ function tutBuild(){
   const foot=el('div',{class:'t-foot'});
   const acts=el('div',{class:'t-acts',id:'tActs'});
   const A=(id,icn,l,fn,cls)=>{const b=el('button',{id,class:cls||''},ic(icn)+'<span>'+esc(l)+'</span>');b.onclick=fn;acts.append(b);};
-  A('tGuide','study','Krok za krokem',tutGuide,'pri');A('tNext','next','Další krok',()=>tutStep(),'pri');A('tNew','plus','Nový příklad',()=>tutNew(false),'pri');A('tBank','book','Ze cvičení',()=>tutNew(true));A('tCheck','check','Zkontroluj',()=>tutAct('check'),'pri');
+  A('tNew','plus','Nový příklad',()=>tutNew(false),'pri');A('tCheck','check','Zkontroluj',()=>tutAct('check'),'pri');A('tNext','next','Další krok',()=>tutStep(),'pri');A('tGuide','study','Krok za krokem',()=>tutGuide('guide'));A('tBank','book','Ze cvičení',()=>tutNew(true));
   A('tHint','help','Nápověda',()=>tutAct('hint'));A('tSol','outline','Postup',()=>tutAct('solution'));A('tDraw','shape','Oblast',()=>tutAct('draw'));A('tRes','star','Výsledek',tutResult);A('tPut','text','Na stránku',()=>tutPlace(true));
   const inp=el('div',{class:'t-in'});const ta_=el('textarea',{rows:'1',placeholder:'Zeptejte se na cokoli k příkladu…','aria-label':'Zpráva'});
   ta_.addEventListener('input',()=>{ta_.style.height='auto';ta_.style.height=Math.min(120,ta_.scrollHeight)+'px';});
@@ -4758,7 +4758,7 @@ function tutButtons(){const p=$('#tutor');if(!p)return;const off=p.classList.con
   const t=$('#tutor textarea');if(t){t.disabled=off;t.placeholder=off?'Chat s Claudem funguje jen v aplikaci otevřené na claude.ai':'Zeptejte se na cokoli k příkladu…';}
   const s=$('#tSend');if(s){s.disabled=off;s.innerHTML=ic(tutBusy?'close':'send');s.title=tutBusy?'Zastavit':'Odeslat';}}
 function tutWelcome(){
-  return `**Ahoj!** Tady se připravíte na **2. zápočet** i na **zkoušku**. Vybírám příklady stejného typu, jaké jste dělali ve cvičeních, a slabší témata dávám častěji.\n- **Krok za krokem** – Claude píše řešení po krocích do sešitu a vybrané mezikroky (oranžově) spočítáš sám; dál jdeš tlačítkem **Další krok**.\n- **Nový příklad** – Claude vymyslí nový příklad a vloží ho na stránku, vy ho pod něj počítáte perem.\n- **Ze cvičení** – příklad přímo z vašich cvik (funguje i offline, s výsledkem).\n- **Zkontroluj** – Claude si přečte váš rozepsaný výpočet a řekne, ve kterém kroku je chyba (řešení neprozradí, dokud nechcete).\n- **Nápověda / Postup / Oblast / Výsledek** – podle toho, jak moc chcete pomoct.\nNahoře přepnete **2. zápočet**, **Zkoušku** nebo jen jedno téma.`;}
+  return `**Ahoj!** Připravíme tě na **2. zápočet** i **zkoušku**.\n- **Nový příklad** – na nové stránce dostaneš zadání a **postup v bodech**. Počítáš bod po bodu, každý → **Zkontroluj** (správně = ✓ a jde se dál).\n- **Krok za krokem** – část kroků napíšu já, oranžové počítáš ty.\n- **Ze cvičení** – příklad z tvých cvik (offline bez rozpisu kroků).\n- Zaseknutý? **Nápověda**, nebo **Další krok** ukáže výsledek bodu.\nObtížnost volíš nahoře.`;}
 function tutRender(){
   const b=$('#tBody');if(!b)return;b.innerHTML='';
   if(!TUT.msgs.length)b.append(tutBubble({r:'a',t:tutWelcome()}));
@@ -4809,27 +4809,6 @@ function mjLoad(){
 }
 async function mjTypeset(node){if(!node||!(await mjLoad()))return;try{await MathJax.typesetPromise([node]);}catch(e){}}
 function tutPush(m){TUT.msgs.push(m);tutSave();const b=$('#tBody');if(!b)return null;if(TUT.msgs.length===1)b.innerHTML='';const d=tutBubble(m);b.append(d);mjTypeset(d).then(()=>{b.scrollTop=b.scrollHeight;});b.scrollTop=b.scrollHeight;return d;}
-/* nový příklad: ze cvičení (offline) nebo vymyšlený Claudem */
-async function tutNew(fromBank){
-  tutLoad();const topic=tutPick();const avail=await getSample(),sf=fromBank?null:avail;
-  if(fromBank||!sf){
-    const all=TUT_BANK.filter(b=>b[0]===topic),last=TUT.cur&&TUT.cur.zadani;
-    const pool=(all.length?all:TUT_BANK.filter(b=>tutPool().includes(b[0]))).filter(b=>b[1]!==last);
-    const b=pool[Math.floor(Math.random()*pool.length)]||TUT_BANK[0];
-    TUT.cur={topic:b[0],zadani:b[1],text:b[1],vysledek:b[2],src:b[3],id:uid()};
-    tutPush({r:'a',task:tutTopic(b[0])+' · '+b[3],t:'**Zadání:** '+b[1]+(avail?'':'\n\n*Offline: výsledek ukáže tlačítko Výsledek. Kontrolu výpočtu a chat zvládne Claude na claude.ai.*')});
-    if(S.tutPlace!==false)tutPlace(false);tutButtons();return;}
-  const ex=TUT_BANK.filter(b=>b[0]===topic).sort(()=>Math.random()-0.5).slice(0,3).map(b=>'- '+b[1]+'  (výsledek '+b[2]+')').join('\n');
-  const d=tutPush({r:'a',t:'Vymýšlím příklad – '+tutTopic(topic)+'…'});tutBusy=new AbortController();tutButtons();
-  try{
-    const r=await sf.json(`Jsi doučovatel matematiky (VŠ, Matematika 2). Kontext ze cvičení studenta:\n${TUT_KB}\n\nVymysli JEDEN NOVÝ příklad na téma „${tutTopic(topic)}“ OBTÍŽNOST: ${TUT_DIFF[tutLvl()]} Ať je podobný typům ze cvičení, ale ne stejný. Vzory ze cvičení:\n${ex||'(bez vzorů)'}\nPříklad musí mít rozumně spočitatelný, „hezký“ výsledek. Spočítej ho sám pečlivě dvakrát a ověř.\nVrať JSON objekt: {"zadani": "zadání v češtině, matematika v LaTeXu mezi $…$", "text": "totéž zadání jako prostý text s Unicode symboly (∬ ∭ ∫ ∮ √ ² ³ ≤ ≥ π φ ρ ∈ ⟨ ⟩ ·), bez LaTeXu, nejvýš 3 řádky – vloží se na stránku", "vysledek": "výsledek v LaTeXu", "postup": "stručný referenční postup ve 3–6 krocích (meze, Jakobián, mezivýsledky), LaTeX"}`,{...TUT_MODEL,signal:tutBusy.signal});
-    if(!r||!r.zadani)throw {code:'bad'};
-    TUT.cur={topic,zadani:String(r.zadani),text:String(r.text||r.zadani).replace(/\$/g,''),vysledek:String(r.vysledek||''),postup:String(r.postup||''),src:'nový',id:uid()};
-    TUT.msgs.pop();if(d)d.remove();tutPush({r:'a',task:tutTopic(topic),t:'**Zadání:** '+TUT.cur.zadani});
-    if(S.tutPlace!==false)tutPlace(false);
-  }catch(e){TUT.msgs.pop();if(d)d.remove();if(e&&e.name==='AbortError'){}else{tutPush({r:'a',t:tutErr(e)+' Dám vám zatím příklad ze cvičení.'});tutBusy=null;return tutNew(true);}}
-  finally{tutBusy=null;tutButtons();}
-}
 /* LaTeX → čitelný prostý text do sešitu (pro případ, že Claude pošle LaTeX místo Unicode) */
 function tutPlain(t){
   t=String(t||'').replace(/\$/g,'');
@@ -4842,26 +4821,66 @@ function tutPlain(t){
   t=t.replace(/_\{([^{}]*)\}|_(.)/g,(m,a,b)=>{const x=a!=null?a:b;return sc(m,x,SUB)||'_'+(x.length>1?'('+x+')':x);});
   return t.replace(/[{}]/g,'').replace(/[ \t]{2,}/g,' ').trim();
 }
-/* Krok za krokem: Claude rozepíše řešení do kroků a píše je do sešitu; mezikroky „Teď ty“ počítá student perem */
-async function tutGuide(){
+/* Příklad s postupem: nová stránka → zadání + osnova kroků → kroky se počítají postupně.
+   mode 'solo' = všechny kroky počítá student (Nový příklad, Ze cvičení online), 'guide' = Krok za krokem (část kroků ukáže Claude) */
+function tutBankPick(){
+  const topic=tutPick(),all=TUT_BANK.filter(b=>b[0]===topic),last=TUT.cur&&TUT.cur.zadani;
+  const pool=(all.length?all:TUT_BANK.filter(b=>tutPool().includes(b[0]))).filter(b=>b[1]!==last);
+  return pool[Math.floor(Math.random()*pool.length)]||TUT_BANK[0];
+}
+async function tutNew(fromBank){
   tutLoad();const sf=await getSample();
-  if(!sf){tutPush({r:'a',t:'Řešení krok za krokem připravuje Claude – otevřete aplikaci na claude.ai.'});return;}
-  if(tutBusy)return;const topic=tutPick();
+  if(sf)return tutGuide(fromBank?'bank':'solo');
+  const b=tutBankPick();
+  TUT.cur={topic:b[0],zadani:b[1],text:b[1],vysledek:b[2],src:b[3],id:uid()};
+  tutPush({r:'a',task:tutTopic(b[0])+' · '+b[3],t:'**Zadání:** '+b[1]+'\n\n*Offline: výsledek ukáže tlačítko Výsledek. Kroky, kontrolu a chat zvládne Claude na claude.ai.*'});
+  tutSheet([]);tutButtons();
+}
+async function tutGuide(mode){
+  mode=mode||'guide';tutLoad();const sf=await getSample();
+  if(!sf){tutPush({r:'a',t:'Kroky připravuje Claude – otevřete aplikaci na claude.ai. Offline můžete počítat příklady **Ze cvičení**.'});return;}
+  if(tutBusy)return;
+  const bank=mode==='bank'?tutBankPick():null,topic=bank?bank[0]:tutPick(),solo=mode!=='guide';
   const ex=TUT_BANK.filter(b=>b[0]===topic).sort(()=>Math.random()-0.5).slice(0,3).map(b=>'- '+b[1]+'  (výsledek '+b[2]+')').join('\n');
-  const d=tutPush({r:'a',t:'Připravuji řešený příklad krok za krokem – '+tutTopic(topic)+'…'});tutBusy=new AbortController();tutButtons();
+  const d=tutPush({r:'a',t:(bank?'Rozvrhuji příklad ze cvičení do kroků':'Připravuji příklad')+' – '+tutTopic(topic)+'…'});tutBusy=new AbortController();tutButtons();
+  const task=bank?`Příklad je dán (ze cvičení studenta, zdroj ${bank[3]}):\n${bank[1]}\nSprávný výsledek: ${bank[2]}\nPřepiš zadání do LaTeXu a rozděl jeho řešení do kroků.`:
+    `Vymysli JEDEN příklad na téma „${tutTopic(topic)}“ (podobný typům ze cvičení, ne stejný). OBTÍŽNOST: ${TUT_DIFF[tutLvl()]} Vzory ze cvičení:\n${ex||'(bez vzorů)'}\nVýsledek ať je „hezký“; celé řešení si spočítej pečlivě a ověř.`;
+  const how=solo?`Rozděl řešení do 4–7 KROKŮ tak, jak se to počítá ve cvičení (např. náčrt a meze → transformace a Jakobián → integrál přes první proměnnou → … → výsledek). VŠECHNY kroky počítá student sám, proto u každého kroku vyplň "ukol" (co přesně má v tom kroku spočítat/určit) a "odpoved" (správný mezivýsledek).`:
+    `Rozděl řešení do 5–8 KROKŮ tak, jak by se psalo do sešitu. Právě 2 nebo 3 kroky (ne první) označ jako úkol pro studenta: krátký mezivýpočet na 1–3 minuty (např. vnitřní integrál, dosazení mezí, Jakobián, parciální derivace, meze). U ostatních kroků je "ukol" null a "na_stranku" obsahuje hotový zápis kroku.`;
   try{
-    const r=await sf.json(`Jsi doučovatel matematiky (VŠ, Matematika 2). Kontext ze cvičení studenta:\n${TUT_KB}\n\nPřiprav JEDEN příklad na téma „${tutTopic(topic)}“ (podobný typům ze cvičení, ne stejný). OBTÍŽNOST: ${TUT_DIFF[tutLvl()]} a jeho ŘEŠENÍ ROZDĚLENÉ DO 5–8 KROKŮ, přesně tak, jak by se psalo do sešitu, se stejným značením a postupem jako ve cvičeních. Vzory ze cvičení:\n${ex||'(bez vzorů)'}\nVýsledek ať je „hezký“; celé řešení si spočítej pečlivě a ověř.\nPrávě 2 nebo 3 kroky (ne první) označ jako úkol pro studenta: krátký mezivýpočet na 1–3 minuty (např. spočítat vnitřní integrál, dosadit meze, určit Jakobián, spočítat parciální derivaci, najít meze). U nich student výsledek NEVIDÍ a počítá ho sám.\nVrať JSON objekt:\n{"zadani":"zadání česky, matematika v LaTeXu mezi $…$","text":"totéž zadání jako prostý text s Unicode symboly (∬ ∭ ∫ ∮ √ ² ³ ≤ ≥ π φ ρ ψ ∈ ⟨ ⟩ ·), bez LaTeXu, max 3 řádky","vysledek":"výsledek v LaTeXu","kroky":[{"nadpis":"krátký název kroku (např. Meze oblasti)","vyklad":"JEDNA krátká věta do chatu, proč/jak se to dělá (LaTeX $…$)","na_stranku":"co se napíše do sešitu: matematika jako prostý text s Unicode symboly, bez LaTeXu, max 3 krátké řádky oddělené \\n. U úkolu pro studenta jen výraz, který má spočítat, zakončený „= ?“","ukol":"null, nebo u úkolu pro studenta: co přesně má spočítat (LaTeX)","odpoved":"u úkolu: správný výsledek mezikroku (LaTeX), jinak prázdné","odpoved_text":"u úkolu: tentýž výsledek jako prostý text s Unicode"}]}`,{...TUT_MODEL,signal:tutBusy.signal});
+    const r=await sf.json(`Jsi doučovatel matematiky (VŠ, Matematika 2). Kontext ze cvičení studenta (používej stejné značení a postupy):\n${TUT_KB}\n\n${task}\n${how}\nVrať JSON objekt:\n{"zadani":"zadání česky, matematika v LaTeXu mezi $…$","text":"totéž zadání jako prostý text s Unicode symboly (∬ ∭ ∫ ∮ √ ² ³ ≤ ≥ π φ ρ ψ ∈ ⟨ ⟩ ·), bez LaTeXu, max 3 řádky","vysledek":"výsledek v LaTeXu","kroky":[{"nadpis":"krátký název kroku, 1–4 slova (např. Meze oblasti)","vyklad":"JEDNA krátká věta, jak na to (LaTeX $…$)","na_stranku":"prostý text s Unicode, bez LaTeXu, max 3 krátké řádky oddělené \\n; u úkolu jen výraz, od kterého student začne, zakončený „= ?“ (nebo prázdné)","ukol":"null, nebo co přesně má student v tomto kroku spočítat/určit (krátce, LaTeX)","odpoved":"u úkolu správný mezivýsledek (LaTeX), jinak prázdné","odpoved_text":"tentýž mezivýsledek jako prostý text s Unicode"}]}`,{...TUT_MODEL,signal:tutBusy.signal});
     if(!r||!r.zadani||!Array.isArray(r.kroky)||r.kroky.length<2)throw {code:'bad'};
     const steps=r.kroky.slice(0,10).map(k=>({h:String(k.nadpis||'Krok'),v:String(k.vyklad||''),p:String(k.na_stranku||'').replace(/\$/g,''),u:k.ukol&&k.ukol!=='null'?String(k.ukol):'',a:String(k.odpoved||''),at:String(k.odpoved_text||k.odpoved||'').replace(/\$/g,'')}));
-    TUT.cur={topic,zadani:String(r.zadani),text:String(r.text||r.zadani).replace(/\$/g,''),vysledek:String(r.vysledek||''),
-      postup:steps.map((s,i)=>(i+1)+'. '+s.h+': '+s.p+(s.u?' → '+s.a:'')).join('\n'),src:'krok za krokem',id:uid(),guide:{steps,i:-1}};
+    if(solo)steps.forEach(s=>{if(!s.u)s.u=s.h;});
+    TUT.cur={topic,zadani:String(r.zadani),text:String(r.text||r.zadani).replace(/\$/g,''),vysledek:String(r.vysledek||(bank?bank[2]:'')),
+      postup:steps.map((s,i)=>(i+1)+'. '+s.h+': '+(s.u?s.u+' → '+s.a:s.p)).join('\n'),src:bank?bank[3]:solo?'nový':'krok za krokem',id:uid(),guide:{steps,i:-1,solo}};
     TUT.msgs.pop();if(d)d.remove();
-    tutPush({r:'a',task:tutTopic(topic)+' · krok za krokem',t:'**Zadání:** '+TUT.cur.zadani+'\n\nKroky píšu do sešitu, **oranžové** počítáš ty. Dál → **Další krok**.'});
-    tutPlace(true);tutBusy=null;tutStep();
-  }catch(e){TUT.msgs.pop();if(d)d.remove();if(!(e&&e.name==='AbortError'))tutPush({r:'a',t:tutErr(e)+' Zkuste to prosím znovu.'});}
+    tutPush({r:'a',task:tutTopic(topic)+(bank?' · '+bank[3]:'')+(solo?'':' · krok za krokem'),t:'**Zadání:** '+TUT.cur.zadani+'\n\n'+(solo?'Na nové stránce máš **postup v bodech**. Počítej je postupně, každý krok → **Zkontroluj**.':'Kroky píšu do sešitu, **oranžové** počítáš ty. Dál → **Další krok**.')});
+    tutSheet(steps);tutBusy=null;tutStep();
+  }catch(e){TUT.msgs.pop();if(d)d.remove();if(e&&!e.code&&e.name!=='AbortError')console.error(e);
+    if(!(e&&e.name==='AbortError')){if(solo){tutBusy=null;tutPush({r:'a',t:tutErr(e)+' Dám ti příklad ze cvičení bez rozpisu kroků.'});const b=bank||tutBankPick();
+        TUT.cur={topic:b[0],zadani:b[1],text:b[1],vysledek:b[2],src:b[3],id:uid()};tutPush({r:'a',task:tutTopic(b[0])+' · '+b[3],t:'**Zadání:** '+b[1]});tutSheet([]);}
+      else tutPush({r:'a',t:tutErr(e)+' Zkuste to prosím znovu.'});}}
   finally{tutBusy=null;tutButtons();}
 }
-/* napíše řádek kroku do sešitu pod poslední obsah (případně na novou stránku) a posune pohled, aby byl nahoře */
+/* nová stránka (prázdnou aktuální použije) se zadáním a osnovou postupu */
+function tutSheet(steps){
+  const c=TUT.cur;if(!c||!nb)return;if(editing)commitText();
+  let i=curPageIndex(),page=nb.pages[i];
+  if(page.items.length||page.bg){addPage(nb.pages.length);i=nb.pages.length-1;page=nb.pages[i];}
+  const add=[],X=(y,text,col,sz,b)=>{const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:sz,c:col,f:'sans',b:!!b,i:false,text:tutPlain(text)};add.push(it);return it;};
+  const t=X(60,'✎ '+tutTopic(c.topic)+'\n'+(c.text||c.zadani),'#2a4a7f',21);
+  const tl=(c.text||c.zadani).split('\n').length+1;let y=60+tl*30+24;
+  if(steps.length){c.outline=X(y,'Postup:\n'+steps.map((s,k)=>(k+1)+'. '+s.h).join('\n'),'#6b7280',17).id;y+=(steps.length+1)*25+10;}
+  const before=page.items;page.items=page.items.concat(add);pushUndo({k:'items',pid:page.id,items:before});changed();
+  c.place={pid:page.id,y:54,tid:t.id};if(c.guide)c.guide.pid=page.id;tutSave();
+  if(!HL()){oy=-(page._top+30)*z+(S.zen?40:96);clampView();}render();
+  if(!steps.length)toast('Zadání je na nové stránce – počítejte pod něj, pak Zkontroluj');
+}
+/* odškrtnutí bodu v osnově: ✓ hotovo sám, → ukázáno */
+function tutMark(k,sym){const c=TUT.cur;if(!c||!c.outline)return;const pg=pageById(c.place&&c.place.pid);const it=pg&&pg.items.find(o=>o.id===c.outline);if(!it)return;
+  const L=it.text.split('\n');if(L[k+1]!=null){L[k+1]=L[k+1].replace(/^(\d+\.) ?[✓→•]? ?/,'$1 '+(sym?sym+' ':''));const nt=L.join('\n');pg.items=pg.items.map(o=>o.id===it.id?Object.assign({},o,{text:nt}):o);changed();render();}}
+/* napíše řádek kroku do sešitu pod poslední obsah (případně na novou stránku) a posune pohled */
 function tutWrite(text,color){
   const c=TUT.cur,g=c.guide;if(editing)commitText();
   let page=pageById(g.pid)||pageById(c.place&&c.place.pid)||nb.pages[curPageIndex()],i=nb.pages.indexOf(page);
@@ -4876,17 +4895,19 @@ function tutWrite(text,color){
 function tutStep(){
   const c=TUT&&TUT.cur,g=c&&c.guide;if(!g||g.end||tutBusy)return;
   const cur=g.steps[g.i];
-  if(cur&&cur.u&&!cur.done){cur.done='shown';tutWrite('→ '+cur.at,'#1f7a5c');tutPush({r:'a',t:'Výsledek kroku '+(g.i+1)+': '+(/\$/.test(cur.a)?cur.a:'$'+cur.a+'$')});}
+  if(cur&&cur.u&&!cur.done){cur.done='shown';tutMark(g.i,'→');if(cur.at.trim()){tutWrite('→ '+cur.at,'#1f7a5c');tutPush({r:'a',t:'Výsledek kroku '+(g.i+1)+': '+(/\$/.test(cur.a)?cur.a:'$'+cur.a+'$')});}}
   g.i++;
-  if(g.i>=g.steps.length){g.end=1;tutWrite('Výsledek: '+c.vysledek.replace(/\$/g,''),'#1f7a5c');
-    const n=g.steps.filter(s=>s.u).length,ok=g.steps.filter(s=>s.u&&s.done==='ok').length;if(n)tutDiffAdj(ok===n);
-    tutPush({r:'a',t:`**Hotovo!** Výsledek: $${c.vysledek.replace(/\$/g,'')}$\n\nSám jsi správně spočítal ${ok} z ${n} mezikroků. Teď zkus podobný příklad celý sám (**Nový příklad**), nebo další **Krok za krokem**.`});
-    tutSave();tutButtons();return;}
-  const s=g.steps[g.i];
-  if(s.u){if(g.tipN)g.tip=1;g.tipN=1;const pos=tutWrite('Krok '+(g.i+1)+' – teď ty: '+s.h+'\n'+s.p,'#c2410c');g.gpid=pos.pid;g.gy=pos.y;
-    tutPush({r:'a',t:`**Krok ${g.i+1}: ${s.h}**\n\n${s.v}\n\n**Teď ty:** ${s.u}${g.tip?'':'\n\n*Spočítej pod oranžový řádek → **Zkontroluj**.*'}`});}
-  else{tutWrite('Krok '+(g.i+1)+': '+s.h+'\n'+s.p,'#2a2f3a');
-    tutPush({r:'a',t:`**Krok ${g.i+1}: ${s.h}**\n\n${s.v}`});}
+  if(g.i>=g.steps.length){g.end=1;tutWrite('Výsledek: '+c.vysledek,'#1f7a5c');
+    const n=g.steps.filter(s=>s.u).length,ok=g.steps.filter(s=>s.u&&s.done==='ok').length;
+    if(n){const p=TUT.prog[c.topic]=TUT.prog[c.topic]||{ok:0,bad:0};if(ok===n)p.ok++;else p.bad++;tutDiffAdj(ok===n);}
+    tutPush({r:'a',t:`**Hotovo!** Výsledek: $${c.vysledek.replace(/\$/g,'')}$ · sám ${ok}/${n} kroků. Další → **Nový příklad**.`});
+    tutSave();tutProg();tutButtons();return;}
+  const s=g.steps[g.i];tutMark(g.i,'•');
+  if(s.u){if(g.tipN)g.tip=1;g.tipN=1;
+    const pos=tutWrite((g.i+1)+'. '+s.h+(g.solo?'':' – teď ty')+(s.p?'\n'+s.p:''),'#c2410c');g.gpid=pos.pid;g.gy=pos.y;
+    tutPush({r:'a',t:`**${g.i+1}. ${s.h}**${g.solo?'':' – teď ty'}\n\n${g.solo?(s.u!==s.h?s.u:''):s.v+'\n\n**Spočítej:** '+s.u}${g.tip?'':'\n\n*Počítej pod oranžový řádek → **Zkontroluj**. Nevíš? **Nápověda**. **Další krok** ukáže výsledek.*'}`});}
+  else{tutWrite((g.i+1)+'. '+s.h+'\n'+s.p,'#2a2f3a');
+    tutPush({r:'a',t:`**${g.i+1}. ${s.h}**\n\n${s.v}`});}
   tutSave();tutButtons();
 }
 function tutGuideGap(){const g=TUT&&TUT.cur&&TUT.cur.guide,s=g&&!g.end&&g.steps[g.i];return s&&s.u&&!s.done?s:null;}
@@ -4945,7 +4966,7 @@ async function tutAct(kind,text){
       onText:({text})=>{m.t=text||'…';const now=performance.now();if(d&&now-last>120){last=now;tutFill(d,{r:'a',t:m.t.replace(/\n?\s*STAV:.*$/i,'')});const b=$('#tBody');if(b)b.scrollTop=b.scrollHeight;}}});
     let t=(r&&r.text)||m.t||'';const st=t.match(/STAV:\s*(OK|CHYBA|ROZPRACOV[AÁ]NO)\s*$/i);
     if(st){t=t.replace(/\n?\s*STAV:.*$/i,'').trim();m.st=st[1].toUpperCase().startsWith('ROZPR')?'WIP':st[1].toUpperCase();
-      if(gap&&kind==='check'){if(m.st==='OK'){gap.done='ok';adv=1;}}else if(c&&kind==='check'){const p=TUT.prog[c.topic]=TUT.prog[c.topic]||{ok:0,bad:0};if(m.st==='OK'&&!c.ok){p.ok++;c.ok=1;if(!c.bad)tutDiffAdj(true);}if(m.st==='CHYBA'&&!c.bad){p.bad++;c.bad=1;tutDiffAdj(false);}}}
+      if(gap&&kind==='check'){if(m.st==='OK'){gap.done='ok';tutMark(TUT.cur.guide.i,'✓');adv=1;}}else if(c&&kind==='check'){const p=TUT.prog[c.topic]=TUT.prog[c.topic]||{ok:0,bad:0};if(m.st==='OK'&&!c.ok){p.ok++;c.ok=1;if(!c.bad)tutDiffAdj(true);}if(m.st==='CHYBA'&&!c.bad){p.bad++;c.bad=1;tutDiffAdj(false);}}}
     m.t=t||'(bez odpovědi)';
   }catch(e){m.t=e&&e.name==='AbortError'?(m.t==='…'?'(zastaveno)':m.t):tutErr(e);}
   finally{tutBusy=null;tutSave();if(d){tutFill(d,m);mjTypeset(d).then(()=>{const b=$('#tBody');if(b)b.scrollTop=b.scrollHeight;});}tutProg();tutButtons();if(adv)setTimeout(()=>tutStep(),900);}
