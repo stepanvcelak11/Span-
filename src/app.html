@@ -581,6 +581,37 @@ body.no-tools .fbar.fc{display:none}
 #bTutor span{white-space:nowrap}
 @media (max-width:560px){#bTutor span{display:none}#bTutor{padding:0 9px}}
 .qa-math{border:2px solid #8E5CF6}
+.theo{position:fixed;inset:0;z-index:60;background:var(--surface);color:var(--ink);display:flex;flex-direction:column}
+.theo[hidden]{display:none}
+.th-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.th-head>b{flex:1;display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:18px;min-width:180px}
+.th-head>b .i{color:#8E5CF6}
+.th-back{display:none}
+.th-wrap{flex:1;display:grid;grid-template-columns:minmax(240px,300px) 1fr;min-height:0}
+.th-list{overflow-y:auto;border-right:1px solid var(--line);padding:8px 8px 40px;overscroll-behavior:contain}
+.th-grp{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:14px 10px 4px}
+.th-list button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.th-list button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.th-main{overflow-y:auto;padding:20px clamp(16px,4vw,48px) 60px;font-size:16.5px;line-height:1.55;overscroll-behavior:contain}
+.th-main h2{font-family:var(--f-display);font-size:26px;margin:0 0 6px}
+.th-tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);margin-bottom:10px}
+.th-sec{margin:18px 0;max-width:820px}
+.th-sec h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+.th-sec p{margin:4px 0}.th-sec ol,.th-sec ul{margin:4px 0;padding-left:22px}.th-sec li{margin:6px 0}.th-sec li p{margin:0}
+.th-sec.warn{background:rgba(217,130,43,.12);border-left:4px solid #D9822B;padding:10px 14px;border-radius:10px}
+.th-sec.ex{background:var(--surface-2);border-radius:14px;padding:14px 16px}
+.th-z{padding:10px 12px;border-radius:10px;background:var(--surface);margin-bottom:10px}.th-z p{display:inline;margin:0}
+.th-step{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.th-step>div:last-child{flex:1;min-width:0;overflow-x:auto}
+.th-n{flex:none;width:28px;height:28px;border-radius:50%;background:#8E5CF6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.th-res{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(47,163,107,.14);border-left:4px solid #2FA36B}
+.th-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.th-act button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.th-act button.pri{background:#8E5CF6;border-color:#8E5CF6;color:#fff}
+.th-empty{max-width:560px;color:var(--muted)}
+.th-main mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media (max-width:760px){.th-wrap{grid-template-columns:1fr}.theo.detail .th-list{display:none}.theo:not(.detail) .th-main{display:none}.theo.detail .th-back{display:inline-flex}.th-list{border-right:0}.th-head>b{font-size:16px}}
+
 body.no-pal #vpal{display:none!important}
 /* čistá obrazovka: žádné lišty, jen malé plovoucí tlačítko (lze přesunout) */
 body.zen #editor .fbar{display:none}
@@ -2569,7 +2600,7 @@ function renderLib(){
   tt.innerHTML=title;
   if(!q){if(LV.view==='trash'){if(list.length)qk.append(qa('trash','Vysypat koš','var(--danger)',emptyTrash,'danger'));}
     else qk.append(qa('quick','Rychlá poznámka','#F5C518',quickNote),qa('book','Sešit','#3EC3DB',newNotebook),qa('table','Tabulka (Excel)','#2FA36B',newSheetDoc),qa('down','Importovat soubor','var(--accent-2)',importAny),qa('folderPlus','Nová složka','var(--accent)',()=>editFolder()));
-      if(LV.view==='all')qk.prepend(qa('cap','Procvičování matematiky','#8E5CF6',openMathPractice,'qa-math'));
+      if(LV.view==='all')qk.prepend(qa('cap','Procvičování matematiky','#8E5CF6',openMathPractice,'qa-math'),qa('book','Učení – postupy a řešené příklady','#8E5CF6',()=>theoOpen(),'qa-math'));
       if(LV.view==='folder')qk.prepend(qa('plus','Přidat sem sešity','var(--accent)',()=>pickInto('folder',LV.folder)));
       else if(/^cat:/.test(LV.view))qk.prepend(qa('plus','Přidat sešity do kategorie','var(--accent)',()=>pickInto('cat',LV.view.slice(4))));}
   sortNbs(list);folders.sort((a,b)=>a.name.localeCompare(b.name,'cs'));
@@ -4427,7 +4458,7 @@ function openHelp(){
   modal('Jak ovládat Span',b=>{b.innerHTML=`<ul class="help">
 <li><b>Kolečko nástrojů:</b> přiložte pero a chvíli ho nechte stát. Kolem hrotu se objeví kolečko – přejeďte perem na nástroj, barvu nebo tloušťku a zvedněte. Boční tlačítko pera otevře kolečko okamžitě.</li>
 <li><b>Čistá obrazovka:</b> dvojklep prstem (nebo klávesa F, nebo ⋯ → Čistá obrazovka) skryje všechny lišty. Zůstane jen malé průhledné tlačítko – tažením ho přesunete, klepnutím otevřete <i>panel ovládání</i> s nástroji, barvami, tloušťkami, stránkami a nastavením. Panel jde dát i do kolečka nebo na boční tlačítko pera (Nastavení → Ovládání perem).</li>
-<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na 2. zápočet a zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Zápočet / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai.</li>
+<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na 2. zápočet a zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Zápočet / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zápočet i zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai.</li>
 <li><b>Písmeno = nástroj:</b> napište samostatné velké písmeno a pero na konci chvilku podržte – <b>G</b> guma, <b>F</b> fix (stačí i obrácené L „Γ“ – F bez prostřední čárky), <b>L</b> laso, <b>P</b> pero, <b>Z</b> zvýrazňovač, <b>T</b> text (stačí i L hlavou dolů a zrcadlově „┐“). Písmeno zmizí. Přiřazení změníte v Nastavení → Ovládání perem.</li>
 <li><b>Stránky na šířku:</b> pod poslední stránkou jsou tlačítka Přidat stránku / Na šířku; otočení stávající stránky je v ⋯.</li>
 <li><b>Přesný tvar:</b> nakreslete kruh, čáru, obdélník nebo trojúhelník a na konci pero podržte – tah se srovná.</li>
@@ -4731,7 +4762,8 @@ function tutBuild(){
   const bClr=el('button',{class:'ib',title:'Vymazat konverzaci','aria-label':'Vymazat konverzaci'},ic('trash'));
   bClr.onclick=async()=>{if(!TUT.msgs.length)return;const ok=await modal('Vymazat konverzaci?',b=>b.append(el('p',{},'Smaže se chat i aktuální příklad. Přehled úspěšnosti zůstane.')),[{label:'Zrušit'},{label:'Vymazat',cls:'primary',value:true}]);if(ok){TUT.msgs=[];TUT.cur=null;tutSave();tutRender();}};
   const bX=el('button',{class:'ib',title:'Zavřít','aria-label':'Zavřít doučování'},ic('close'));bX.onclick=tutClose;
-  h.append(sel_,bClr,bMin,bX);
+  const bTh=el('button',{class:'ib',title:'Učení – postupy a řešené příklady','aria-label':'Učení'},ic('book'));bTh.onclick=()=>{const t=(TUT.cur&&TUT.cur.topic)||TUT.mode;const l=THEO.find(x=>x.topic===t);theoOpen(l?l.id:null);};
+  h.append(sel_,bTh,bClr,bMin,bX);
   const prog=el('div',{class:'t-prog',id:'tProg'});
   const body=el('div',{class:'t-body',id:'tBody'});
   const foot=el('div',{class:'t-foot'});
@@ -4758,7 +4790,7 @@ function tutButtons(){const p=$('#tutor');if(!p)return;const off=p.classList.con
   const t=$('#tutor textarea');if(t){t.disabled=off;t.placeholder=off?'Chat s Claudem funguje jen v aplikaci otevřené na claude.ai':'Zeptejte se na cokoli k příkladu…';}
   const s=$('#tSend');if(s){s.disabled=off;s.innerHTML=ic(tutBusy?'close':'send');s.title=tutBusy?'Zastavit':'Odeslat';}}
 function tutWelcome(){
-  return `**Ahoj!** Připravíme tě na **2. zápočet** i **zkoušku**.\n- **Nový příklad** – na nové stránce dostaneš zadání a **postup v bodech**. Počítáš bod po bodu, každý → **Zkontroluj** (správně = ✓ a jde se dál).\n- **Krok za krokem** – část kroků napíšu já, oranžové počítáš ty.\n- **Ze cvičení** – příklad z tvých cvik (offline bez rozpisu kroků).\n- Zaseknutý? **Nápověda**, nebo **Další krok** ukáže výsledek bodu.\nObtížnost volíš nahoře.`;}
+  return `**Ahoj!** Připravíme tě na **2. zápočet** i **zkoušku**.\n- **Nový příklad** – na nové stránce dostaneš zadání a **postup v bodech**. Počítáš bod po bodu, každý → **Zkontroluj** (správně = ✓ a jde se dál).\n- **Krok za krokem** – část kroků napíšu já, oranžové počítáš ty.\n- **Ze cvičení** – příklad z tvých cvik (offline bez rozpisu kroků).\n- Zaseknutý? **Nápověda**, nebo **Další krok** ukáže výsledek bodu.\nObtížnost volíš nahoře. **Učení** (ikona knihy) – ke každému typu příkladu postup a celý řešený příklad na pročtení.`;}
 function tutRender(){
   const b=$('#tBody');if(!b)return;b.innerHTML='';
   if(!TUT.msgs.length)b.append(tutBubble({r:'a',t:tutWelcome()}));
@@ -4970,6 +5002,249 @@ async function tutAct(kind,text){
     m.t=t||'(bez odpovědi)';
   }catch(e){m.t=e&&e.name==='AbortError'?(m.t==='…'?'(zastaveno)':m.t):tutErr(e);}
   finally{tutBusy=null;tutSave();if(d){tutFill(d,m);mjTypeset(d).then(()=>{const b=$('#tBody');if(b)b.scrollTop=b.scrollHeight;});}tutProg();tutButtons();if(adv)setTimeout(()=>tutStep(),900);}
+}
+
+/* =========================================================
+   Učení – teorie, postup a řešené příklady ke každému typu příkladu
+   (výsledky přepočítané; značení jako ve cvičeních)
+   ========================================================= */
+const R=String.raw;
+const THEO=[
+{id:'dvoj1',topic:'dvoj',g:'zk',t:'Dvojný integrál přes obdélník',
+ kdy:R`Oblast je obdélník $\langle a;b\rangle\times\langle c;d\rangle$ – všechny meze jsou čísla. Nejjednodušší typ, na rozjezd.`,
+ postup:[R`Meze rovnou z obdélníku: $x\in\langle a;b\rangle$, $y\in\langle c;d\rangle$.`,R`Fubini: $\iint_A f\,dx\,dy=\int_a^b\Big(\int_c^d f\,dy\Big)dx$ – vnitřní integrál počítáš, jako by druhá proměnná byla konstanta.`,R`Když jde funkce rozdělit na součin $g(x)\cdot h(y)$, integrál je **součin dvou jednoduchých integrálů**.`],
+ pozor:[R`Při integraci podle $y$ je $x$ konstanta (a naopak).`,R`Pořadí integrace u obdélníku můžeš zvolit, jak se ti to hodí.`],
+ pr:{z:R`$\displaystyle\iint_A \frac{x^2}{1+y^2}\,dx\,dy,\quad A=\langle 0;1\rangle\times\langle 0;1\rangle$`,
+  k:[[R`Rozdělení na součin`,R`Funkce je součin $x^2\cdot\frac{1}{1+y^2}$ a meze jsou čísla, takže
+$$\iint_A=\int_0^1 x^2\,dx\cdot\int_0^1\frac{1}{1+y^2}\,dy$$`],
+   [R`První integrál`,R`$$\int_0^1 x^2\,dx=\Big[\tfrac{x^3}{3}\Big]_0^1=\tfrac13$$`],
+   [R`Druhý integrál`,R`$$\int_0^1\frac{dy}{1+y^2}=\big[\operatorname{arctg}y\big]_0^1=\tfrac{\pi}{4}-0=\tfrac{\pi}{4}$$`],
+   [R`Výsledek`,R`$$\tfrac13\cdot\tfrac{\pi}{4}=\tfrac{\pi}{12}$$`]],v:R`\frac{\pi}{12}`}},
+
+{id:'dvoj2',topic:'dvoj',g:'zk',t:'Dvojný integrál – oblast mezi dvěma křivkami',
+ kdy:R`Oblast je zadaná nerovnicemi s křivkami, např. $y\ge x^2+2$, $y\le 4-x$. Meze vnitřního integrálu jsou **funkce**, ne čísla.`,
+ postup:[R`Z nerovnic vyjádři $y$ a **načrtni** obě křivky.`,R`**Průsečíky**: porovnej rovnice ($x^2+2=4-x$), vyjdou meze pro $x$.`,R`Elementární oblast: $x\in\langle a;b\rangle$, $y\in\langle \text{dolní křivka};\text{horní křivka}\rangle$.`,R`Integruj nejdřív podle $y$ (dosadíš funkce), pak podle $x$.`],
+ pozor:[R`Která křivka je **dole** a která **nahoře** – ověř dosazením bodu mezi průsečíky (např. $x=0$).`,R`Když se dolní/horní hranice někde mění (kružnice + přímka, hyperbola), oblast **rozděl** na dvě části.`,R`Dosazování mezí: pečlivě závorky a znaménka, tady se chybuje nejčastěji.`],
+ pr:{z:R`$\displaystyle\iint_A y\,dx\,dy,\quad A=\{[x;y]\in\mathbb R^2;\ x^2-y+2\le 0,\ x+y-4\le 0\}$`,
+  k:[[R`Křivky`,R`$x^2-y+2\le0 \Rightarrow y\ge x^2+2$ (nad parabolou), $x+y-4\le0\Rightarrow y\le 4-x$ (pod přímkou).`],
+   [R`Průsečíky`,R`$x^2+2=4-x\Rightarrow x^2+x-2=0\Rightarrow x=\frac{-1\pm\sqrt{1+8}}{2}$, tedy $x_1=-2,\ x_2=1$.`],
+   [R`Meze`,R`$x\in\langle -2;1\rangle,\quad y\in\langle x^2+2;\ 4-x\rangle$ (pro $x=0$: $2\le y\le 4$ ✓)`],
+   [R`Vnitřní integrál`,R`$$\int_{x^2+2}^{4-x}y\,dy=\Big[\tfrac{y^2}{2}\Big]_{x^2+2}^{4-x}=\tfrac12\big[(4-x)^2-(x^2+2)^2\big]$$
+$$=\tfrac12\big(-x^4-3x^2-8x+12\big)$$`],
+   [R`Vnější integrál`,R`$$\tfrac12\int_{-2}^{1}\!\big(-x^4-3x^2-8x+12\big)dx=\tfrac12\Big[-\tfrac{x^5}{5}-x^3-4x^2+12x\Big]_{-2}^{1}$$
+$$=\tfrac12\Big(\tfrac{34}{5}-\big(-\tfrac{128}{5}\big)\Big)=\tfrac12\cdot\tfrac{162}{5}=\tfrac{81}{5}$$`]],v:R`\frac{81}{5}`}},
+
+{id:'dvojP',topic:'dvojT',g:'zk',t:'Polární souřadnice (kruh, mezikruží, výseč)',
+ kdy:R`V oblasti nebo ve funkci je $x^2+y^2$ (kruh, mezikruží, čtvrtkruh). Pak skoro vždy polární souřadnice.`,
+ postup:[R`Dosaď $x=\rho\cos\varphi,\ y=\rho\sin\varphi$, platí $x^2+y^2=\rho^2$.`,R`**Jakobián** $J=\rho$ – vždy připiš do integrálu!`,R`Meze: $\rho$ z kružnice ($x^2+y^2\le r^2\Rightarrow\rho\le r$), $\varphi$ z kvadrantu ($x,y\ge0\Rightarrow\varphi\in\langle0;\frac{\pi}{2}\rangle$).`,R`Integruj – často se integrál rozpadne na součin.`],
+ pozor:[R`Zapomenutý **Jakobián $\rho$** je nejčastější chyba.`,R`$x^2+y^2\le 2$ znamená $\rho\le\sqrt2$, ne $\rho\le 2$ (poloměr je odmocnina!).`,R`Horní polorovina $y>0$: $\varphi\in\langle0;\pi\rangle$, celý kruh $\langle0;2\pi\rangle$.`],
+ pr:{z:R`$\displaystyle\iint_D (x^2+y^2)\,dx\,dy,\quad D=\{[x;y]\in\mathbb R^2;\ x^2+y^2\le 2,\ x\ge0,\ y\ge0\}$`,
+  k:[[R`Transformace`,R`$x=\rho\cos\varphi,\ y=\rho\sin\varphi,\ J=\rho$, funkce $x^2+y^2=\rho^2$.`],
+   [R`Meze`,R`$\rho^2\le2\Rightarrow\rho\in\langle0;\sqrt2\rangle$, první kvadrant $\Rightarrow\varphi\in\langle0;\frac{\pi}{2}\rangle$.`],
+   [R`Integrál`,R`$$\int_0^{\pi/2}\!\!\int_0^{\sqrt2}\rho^2\cdot\rho\,d\rho\,d\varphi=\frac{\pi}{2}\cdot\Big[\frac{\rho^4}{4}\Big]_0^{\sqrt2}=\frac{\pi}{2}\cdot\frac{4}{4}=\frac{\pi}{2}$$`]],v:R`\frac{\pi}{2}`}},
+
+{id:'dvojP2',topic:'dvojT',g:'zk',t:'Polární souřadnice – posunutá kružnice',
+ kdy:R`Kružnice typu $x^2+y^2\le 2x$ nebo $x^2+y^2\le y$ – střed není v počátku, ale kružnice jím prochází.`,
+ postup:[R`Doplň na čtverec, ať víš, jak oblast vypadá: $x^2+y^2\le4x\Rightarrow(x-2)^2+y^2\le4$, $S[2;0]$, $r=2$.`,R`Dosaď polární souřadnice **do původní nerovnice**: $\rho^2\le4\rho\cos\varphi\Rightarrow\rho\le4\cos\varphi$.`,R`Meze $\rho$ jsou funkce $\varphi$, meze $\varphi$ podle polohy kružnice (vpravo od osy $y$: $\varphi\in\langle-\frac{\pi}{2};\frac{\pi}{2}\rangle$).`,R`Integruj nejdřív podle $\rho$, pak podle $\varphi$ (substituce $t=\cos\varphi$).`],
+ pozor:[R`Nezapomeň $J=\rho$ (proto se $\rho^2$ ve funkci změní na $\rho^3$).`,R`Při $y>0$ jen horní půlka: $\varphi\in\langle0;\frac{\pi}{2}\rangle$.`],
+ pr:{z:R`$\displaystyle\iint_A xy\,dx\,dy,\quad A=\{[x;y]\in\mathbb R^2;\ x^2+y^2\ge2x,\ x^2+y^2\le4x,\ y>0\}$`,
+  k:[[R`Náčrt`,R`$(x-1)^2+y^2\ge1$ (vně malé kružnice), $(x-2)^2+y^2\le4$ (uvnitř velké), horní polovina.`],
+   [R`Meze`,R`$\rho^2\ge2\rho\cos\varphi\Rightarrow\rho\ge2\cos\varphi$, $\rho\le4\cos\varphi$, $\varphi\in\langle0;\frac{\pi}{2}\rangle$.`],
+   [R`Funkce a Jakobián`,R`$xy\cdot J=\rho^2\cos\varphi\sin\varphi\cdot\rho=\rho^3\cos\varphi\sin\varphi$`],
+   [R`Integrál přes ρ`,R`$$\int_{2\cos\varphi}^{4\cos\varphi}\rho^3\,d\rho=\frac{256\cos^4\varphi-16\cos^4\varphi}{4}=60\cos^4\varphi$$`],
+   [R`Integrál přes φ`,R`$$\int_0^{\pi/2}60\cos^5\varphi\sin\varphi\,d\varphi=\Big|t=\cos\varphi\Big|=60\int_0^1t^5\,dt=60\cdot\frac16=10$$`]],v:R`10`}},
+
+{id:'dvojL',topic:'dvojT',g:'zk',t:'Lineární transformace',
+ kdy:R`Oblast je ohraničená rovnoběžnými přímkami (např. $1\le x+y\le2$) a v zadání bývá rovnou substituce $u=\dots,\ v=\dots$.`,
+ postup:[R`Ze substituce vyjádři $x$ a $y$ pomocí $u,v$.`,R`Jakobián: $J=\begin{vmatrix}x_u & x_v\\ y_u & y_v\end{vmatrix}$, do integrálu dáváš $|J|$.`,R`Přepiš meze – z přímek se stanou čísla ($u\in\langle..\rangle$, $v\in\langle..\rangle$).`,R`Přepiš funkci a integruj přes obdélník.`],
+ pozor:[R`Jakobián počítej z $x(u,v),\ y(u,v)$ (ne z $u(x,y)$), případně vezmi převrácenou hodnotu.`,R`Absolutní hodnota $|J|$.`],
+ pr:{z:R`$\displaystyle\iint_D (x-y)^2\,dx\,dy,\ D:\ 0\le x\le2,\ 1-x\le y\le 2-x,\quad u=x,\ v=x+y$`,
+  k:[[R`Inverzní substituce`,R`$x=u,\quad y=v-u$`],
+   [R`Jakobián`,R`$$J=\begin{vmatrix}1&0\\-1&1\end{vmatrix}=1$$`],
+   [R`Meze`,R`$0\le x\le2\Rightarrow u\in\langle0;2\rangle$, $1\le x+y\le2\Rightarrow v\in\langle1;2\rangle$.`],
+   [R`Funkce`,R`$x-y=u-(v-u)=2u-v$`],
+   [R`Integrál přes v`,R`$$\int_1^2(2u-v)^2dv=\Big[-\frac{(2u-v)^3}{3}\Big]_1^2=\frac{(2u-1)^3-(2u-2)^3}{3}$$`],
+   [R`Integrál přes u`,R`$$\frac13\Big[\frac{(2u-1)^4}{8}-\frac{(2u-2)^4}{8}\Big]_0^2$$
+$$=\frac13\Big(\frac{81-1}{8}-\frac{16-16}{8}\Big)=\frac{10}{3}$$`]],v:R`\frac{10}{3}`}},
+
+{id:'troj1',topic:'troj',g:'z2',t:'Trojný integrál kartézsky (čtyřstěn, hranol)',
+ kdy:R`Těleso ohraničené rovinami (např. $x+y+z\le1$, $x,y,z\ge0$) – čtyřstěn nebo hranol. Bez kružnic.`,
+ postup:[R`Z nerovnic vyjádři $z$: $z\in\langle\text{dolní};\text{horní}\rangle$ (zde $0\le z\le1-x-y$).`,R`**Průmět do roviny $xy$** (dosaď $z$ = dolní mez do horní): $x+y\le1$ → trojúhelník.`,R`Meze v rovině: $x\in\langle0;1\rangle$, $y\in\langle0;1-x\rangle$.`,R`Integruj zevnitř: $\int\big(\int\big(\int f\,dz\big)dy\big)dx$.`],
+ pozor:[R`Meze vnitřních integrálů smí záviset jen na **vnějších** proměnných.`,R`Výraz typu $(1-x-y)$ integruj jako celek: $\int(1-x-y)^2dy=-\frac{(1-x-y)^3}{3}$.`],
+ pr:{z:R`$\displaystyle\iiint_B z\,dx\,dy\,dz,\quad B=\{[x;y;z]\in\mathbb R^3;\ x,y,z\ge0,\ x+y+z\le1\}$`,
+  k:[[R`Meze`,R`$x\in\langle0;1\rangle,\ y\in\langle0;1-x\rangle,\ z\in\langle0;1-x-y\rangle$`],
+   [R`Integrál přes z`,R`$$\int_0^{1-x-y}z\,dz=\frac{(1-x-y)^2}{2}$$`],
+   [R`Integrál přes y`,R`$$\int_0^{1-x}\frac{(1-x-y)^2}{2}dy=\Big[-\frac{(1-x-y)^3}{6}\Big]_0^{1-x}=\frac{(1-x)^3}{6}$$`],
+   [R`Integrál přes x`,R`$$\int_0^1\frac{(1-x)^3}{6}dx=\Big[-\frac{(1-x)^4}{24}\Big]_0^1=\frac{1}{24}$$`]],v:R`\frac{1}{24}`}},
+
+{id:'trojC1',topic:'trojC',g:'z2',t:'Cylindrické souřadnice (válec, paraboloid)',
+ kdy:R`V tělese je $x^2+y^2$ a $z$ se chová „samostatně“ – válec $x^2+y^2\le r^2$, paraboloid $z=x^2+y^2$, kužel. „Válec je důležitý umět.“`,
+ postup:[R`$x=\rho\cos\varphi,\ y=\rho\sin\varphi,\ z=z$, **$J=\rho$**.`,R`Meze $z$ z nerovnic (dolní a horní plocha, mohou záviset na $\rho$).`,R`Meze $\rho$: kde se plochy protnou / z válce; $\varphi$ z kvadrantu.`,R`Integruj $dz$, pak $d\rho$, pak $d\varphi$.`],
+ pozor:[R`Jakobián $\rho$!`,R`Mez pro $\rho$ najdeš, když dáš dolní mez $z$ = horní mez $z$ (zde $\rho^2-1=0$).`],
+ pr:{z:R`$\displaystyle\iiint_A (x^2+y^2)\,dx\,dy\,dz,\quad A=\{[x;y;z]\in\mathbb R^3;\ x^2+y^2-z\le1,\ z\le0\}$`,
+  k:[[R`Transformace`,R`$x^2+y^2=\rho^2$, $J=\rho$. Nerovnice: $z\ge\rho^2-1$ a $z\le0$ (paraboloid zdola, rovina shora).`],
+   [R`Meze`,R`$\rho^2-1\le0\Rightarrow\rho\in\langle0;1\rangle$, $\varphi\in\langle0;2\pi\rangle$, $z\in\langle\rho^2-1;0\rangle$.`],
+   [R`Integrál přes z`,R`$$\int_{\rho^2-1}^{0}\rho^2\cdot\rho\,dz=\rho^3(1-\rho^2)$$`],
+   [R`Integrál přes ρ a φ`,R`$$2\pi\int_0^1(\rho^3-\rho^5)\,d\rho=2\pi\Big(\frac14-\frac16\Big)=\frac{\pi}{6}$$`]],v:R`\frac{\pi}{6}`}},
+
+{id:'trojV',topic:'trojC',g:'z2',t:'Objem tělesa (válec seříznutý rovinou)',
+ kdy:R`„Vypočtěte objem tělesa“ – integruje se funkce $1$: $V=\iiint_A 1\,dx\,dy\,dz$.`,
+ postup:[R`Funkce je $1$, zbytek jako u běžného trojného integrálu.`,R`Meze $z$: od dolní plochy k horní ($0\le z\le 2-y$).`,R`Podstava (průmět do $xy$) je kruh → polární/cylindrické souřadnice, $J=\rho$.`],
+ pozor:[R`Nezapomeň, že $y=\rho\sin\varphi$ i v mezi pro $z$.`,R`$\int_0^{2\pi}\sin\varphi\,d\varphi=0$ – členy se $\sin\varphi$ přes celý kruh vypadnou.`],
+ pr:{z:R`Objem tělesa $A=\{[x;y;z]\in\mathbb R^3;\ x^2+y^2\le4,\ z\ge0,\ z+y\le2\}$`,
+  k:[[R`Meze`,R`$z\in\langle0;\,2-y\rangle=\langle0;\,2-\rho\sin\varphi\rangle$, $\rho\in\langle0;2\rangle$, $\varphi\in\langle0;2\pi\rangle$, $J=\rho$.`],
+   [R`Integrál přes z`,R`$$\int_0^{2-\rho\sin\varphi}\rho\,dz=2\rho-\rho^2\sin\varphi$$`],
+   [R`Integrál přes ρ`,R`$$\int_0^2(2\rho-\rho^2\sin\varphi)\,d\rho=4-\frac83\sin\varphi$$`],
+   [R`Integrál přes φ`,R`$$\int_0^{2\pi}\Big(4-\frac83\sin\varphi\Big)d\varphi=8\pi-0=8\pi$$`]],v:R`8\pi`}},
+
+{id:'trojS1',topic:'trojS',g:'z2',t:'Sférické souřadnice (koule)',
+ kdy:R`Těleso je koule nebo její část: $x^2+y^2+z^2\le r^2$ (případně jen oktant $x,y,z\ge0$).`,
+ postup:[R`Konvence ze cvičení: $x=\rho\cos\varphi\cos\psi,\ y=\rho\sin\varphi\cos\psi,\ z=\rho\sin\psi$.`,R`**$J=\rho^2\cos\psi$**, $x^2+y^2+z^2=\rho^2$.`,R`Meze: $\rho\in\langle0;r\rangle$, $\varphi\in\langle0;2\pi\rangle$, $\psi\in\langle-\frac{\pi}{2};\frac{\pi}{2}\rangle$ ($\psi$ = úhel od roviny $xy$). Horní polokoule $z\ge0$: $\psi\in\langle0;\frac{\pi}{2}\rangle$.`,R`Integrál se většinou rozpadne na **součin tří integrálů** $I_\rho\cdot I_\varphi\cdot I_\psi$.`],
+ pozor:[R`Tady je $\psi$ od roviny $xy$, proto $J=\rho^2\cos\psi$ (ne $\sin$).`,R`$\int\cos^3\psi\sin\psi\,d\psi$: substituce $t=\cos\psi$.`],
+ pr:{z:R`$\displaystyle\iiint_A xyz\,dx\,dy\,dz,\quad A=\{[x;y;z];\ x^2+y^2+z^2\le2,\ x,y,z\ge0\}$`,
+  k:[[R`Meze`,R`$\rho\in\langle0;\sqrt2\rangle$, $\varphi\in\langle0;\frac{\pi}{2}\rangle$, $\psi\in\langle0;\frac{\pi}{2}\rangle$ (první oktant).`],
+   [R`Funkce · Jakobián`,R`$xyz=\rho^3\cos\varphi\sin\varphi\cos^2\psi\sin\psi$, krát $J=\rho^2\cos\psi$:
+$$\rho^5\cdot\cos\varphi\sin\varphi\cdot\cos^3\psi\sin\psi$$`],
+   [R`Tři integrály`,R`$$\int_0^{\sqrt2}\rho^5d\rho=\frac{(\sqrt2)^6}{6}=\frac43$$
+$$\int_0^{\pi/2}\cos\varphi\sin\varphi\,d\varphi=\frac12$$
+$$\int_0^{\pi/2}\cos^3\psi\sin\psi\,d\psi=\Big[-\frac{\cos^4\psi}{4}\Big]_0^{\pi/2}=\frac14$$`],
+   [R`Výsledek`,R`$$\frac43\cdot\frac12\cdot\frac14=\frac16$$`]],v:R`\frac16`}},
+
+{id:'kriv1u',topic:'kriv1',g:'z2',t:'Křivkový integrál 1. druhu – úsečka, lomená čára',
+ kdy:R`$\int_l f\,ds$ a křivka je úsečka $AB$ nebo obvod trojúhelníku. ($\int_l 1\,ds$ = délka křivky.)`,
+ postup:[R`Parametrizace úsečky: $x=x_A+t\cdot(B-A)_1,\ y=y_A+t\cdot(B-A)_2$, $t\in\langle0;1\rangle$.`,R`$ds=\sqrt{x'(t)^2+y'(t)^2}\,dt$ (u úsečky je to délka $|AB|$).`,R`Dosaď $x(t),y(t)$ do $f$ a integruj podle $t$.`,R`Lomená čára (trojúhelník) = **součet** přes jednotlivé úsečky.`],
+ pozor:[R`U 1. druhu na orientaci nezáleží, meze vždy od menšího $t$ k většímu.`,R`Nezapomeň $\sqrt{\ }$ v $ds$.`],
+ pr:{z:R`$\displaystyle\int_l\frac{1}{x-y}\,ds,\quad l:\ \text{úsečka }AB,\ A=[0;-2],\ B=[4;0]$`,
+  k:[[R`Parametrizace`,R`$\vec{AB}=(4;2)$: $x=4t,\ y=-2+2t,\ t\in\langle0;1\rangle$`],
+   [R`ds`,R`$x'=4,\ y'=2\Rightarrow ds=\sqrt{16+4}\,dt=2\sqrt5\,dt$`],
+   [R`Funkce`,R`$x-y=4t+2-2t=2t+2$`],
+   [R`Integrál`,R`$$\int_0^1\frac{2\sqrt5}{2t+2}\,dt=\sqrt5\int_0^1\frac{dt}{t+1}=\sqrt5\big[\ln(t+1)\big]_0^1=\sqrt5\ln2$$`]],v:R`\sqrt5\ln2`}},
+
+{id:'kriv1e',topic:'kriv1',g:'z2',t:'Křivkový integrál 1. druhu – křivka y = f(x)',
+ kdy:R`Křivka je graf funkce, např. $y=\ln x$ mezi dvěma body.`,
+ postup:[R`Parametr je přímo $x$: $ds=\sqrt{1+y'(x)^2}\,dx$.`,R`Meze $x$ z krajních bodů.`,R`Dosaď $y(x)$ do $f$, uprav odmocninu a integruj (často substituce).`],
+ pozor:[R`Odmocninu uprav na společný jmenovatel: $\sqrt{1+\frac{1}{x^2}}=\frac{\sqrt{x^2+1}}{x}$ pro $x>0$.`],
+ pr:{z:R`$\displaystyle\int_l x^2\,ds,\quad l:\ y=\ln x,\ A=[1;0],\ B=[2;\ln2]$`,
+  k:[[R`ds`,R`$y'=\frac1x\Rightarrow ds=\sqrt{1+\frac{1}{x^2}}\,dx=\frac{\sqrt{x^2+1}}{x}\,dx$, $x\in\langle1;2\rangle$`],
+   [R`Dosazení`,R`$$\int_1^2x^2\cdot\frac{\sqrt{x^2+1}}{x}\,dx=\int_1^2x\sqrt{x^2+1}\,dx$$`],
+   [R`Substituce`,R`$\big|t=x^2+1,\ dt=2x\,dx\big|$, meze $t\in\langle2;5\rangle$:
+$$\frac12\int_2^5\sqrt t\,dt=\frac12\cdot\frac23\big[t^{3/2}\big]_2^5=\frac{5\sqrt5-2\sqrt2}{3}$$`]],v:R`\frac{5\sqrt5-2\sqrt2}{3}`}},
+
+{id:'kriv2',topic:'kriv2',g:'z2',t:'Křivkový integrál 2. druhu – práce pole',
+ kdy:R`$\int_\gamma P\,dx+Q\,dy\,(+R\,dz)$, nebo „práce pole $\vec F$ po křivce“. Často řez válce rovinou.`,
+ postup:[R`Parametrizuj křivku: $x(t),y(t),z(t)$, $t$ od **počátečního** do **koncového** bodu.`,R`Spočítej $dx=x'(t)dt$, $dy=y'(t)dt$, $dz=z'(t)dt$.`,R`Dosaď vše do $P\,dx+Q\,dy+R\,dz$ a integruj podle $t$.`,R`Řez válce $x^2+y^2=1$ rovinou: $x=\cos t,\ y=\sin t$, $z$ dopočítej z rovnice roviny.`],
+ pozor:[R`**Orientace**: obrácený směr = opačné znaménko.`,R`$\int_0^{2\pi}\sin^2t\,dt=\int_0^{2\pi}\cos^2t\,dt=\pi$, $\int_0^{2\pi}\sin t\cos t\,dt=0$.`],
+ pr:{z:R`$\displaystyle\int_\gamma y\,dx+z\,dy+x\,dz,\quad\gamma:\ x^2+y^2=1,\ x+z=1,\ t\in\langle0;2\pi\rangle$`,
+  k:[[R`Parametrizace`,R`$x=\cos t,\ y=\sin t,\ z=1-\cos t$`],
+   [R`Diferenciály`,R`$dx=-\sin t\,dt,\ dy=\cos t\,dt,\ dz=\sin t\,dt$`],
+   [R`Dosazení`,R`$$\int_0^{2\pi}\big(-\sin^2t+(1-\cos t)\cos t+\cos t\sin t\big)dt$$`],
+   [R`Integrace`,R`$$=-\pi+(0-\pi)+0=-2\pi$$`]],v:R`-2\pi`}},
+
+{id:'green',topic:'green',g:'z2',t:'Greenova věta',
+ kdy:R`Integrál po **uzavřené** křivce $\oint_l P\,dx+Q\,dy$ v rovině (trojúhelník, hranice oblasti mezi křivkami).`,
+ postup:[R`$$\oint_l P\,dx+Q\,dy=\iint_D\Big(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Big)dx\,dy$$`,R`Spočítej $Q_x$ a $P_y$ a jejich rozdíl.`,R`Popiš oblast $D$ uvnitř křivky (meze jako u dvojného integrálu).`,R`Spočítej dvojný integrál.`],
+ pozor:[R`Pořadí: **$Q$ podle $x$ minus $P$ podle $y$**.`,R`Platí pro kladnou orientaci (proti směru hodinových ručiček); jinak změň znaménko.`],
+ pr:{z:R`$\displaystyle\oint_l y^2dx+(x+y)^2dy,\quad l:\ \triangle ABC,\ A=[a;0],\ B=[a;a],\ C=[0;a]$`,
+  k:[[R`Derivace`,R`$P=y^2\Rightarrow P_y=2y$, $Q=(x+y)^2\Rightarrow Q_x=2(x+y)$, rozdíl $Q_x-P_y=2x$.`],
+   [R`Oblast`,R`Trojúhelník: $x\in\langle0;a\rangle$, $y\in\langle a-x;\,a\rangle$ (pod stranou $AC$ je přímka $y=a-x$).`],
+   [R`Dvojný integrál`,R`$$\int_0^a\!\!\int_{a-x}^{a}2x\,dy\,dx=\int_0^a2x\cdot x\,dx=\frac{2a^3}{3}$$`]],v:R`\frac{2a^3}{3}`}},
+
+{id:'cesta2',topic:'cesta',g:'z2',t:'Nezávislost na cestě a potenciál (v rovině)',
+ kdy:R`„Ověřte, že integrál nezávisí na cestě“ a „spočítejte z $A$ do $B$“. U zápočtu stačí ověření, u zkoušky i potenciál a hodnota.`,
+ postup:[R`Ověření: $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$.`,R`Potenciál: $V=\int P\,dx+g(y)$.`,R`$\frac{\partial V}{\partial y}=Q$ → dopočítáš $g(y)$.`,R`Hodnota: $\int_A^B=V(B)-V(A)$.`],
+ pozor:[R`Při $\int P\,dx$ je $y$ konstanta, proto se přičítá $g(y)$, ne $C$.`],
+ pr:{z:R`$\displaystyle\int_{AB}(2y-6xy^3)\,dx+(2x-9x^2y^2)\,dy,\quad A=[0;0],\ B=[2;2]$`,
+  k:[[R`Ověření`,R`$P_y=2-18xy^2$, $Q_x=2-18xy^2$ ✓ – nezávisí na cestě.`],
+   [R`Potenciál`,R`$V=\int(2y-6xy^3)\,dx=2xy-3x^2y^3+g(y)$`],
+   [R`Dopočet g`,R`$V_y=2x-9x^2y^2+g'(y)=Q\Rightarrow g'(y)=0\Rightarrow V=2xy-3x^2y^3+C$`],
+   [R`Hodnota`,R`$$V(2;2)-V(0;0)=(8-96)-0=-88$$`]],v:R`-88`}},
+
+{id:'cesta3',topic:'cesta',g:'z2',t:'Nezávislost na cestě v prostoru (rot F)',
+ kdy:R`Pole $\vec F=(P;Q;R)$ ve 3D: „nezávislost, potenciál, práce z $M$ do $N$“.`,
+ postup:[R`$$\operatorname{rot}\vec F=\Big(R_y-Q_z;\ P_z-R_x;\ Q_x-P_y\Big)=(0;0;0)$$`,R`$V=\int P\,dx+g(y,z)$.`,R`$V_y=Q$ → $g(y,z)=\dots+h(z)$, pak $V_z=R$ → $h(z)$.`,R`Práce $=V(N)-V(M)$.`],
+ pozor:[R`Znaménka a pořadí v $\operatorname{rot}$ – piš si je pořád stejně.`,R`Při dosazování záporných souřadnic závorky: $(-2)^3=-8$.`],
+ pr:{z:R`$\vec F=(x^2+yz;\ y^2+xz;\ z^2+xy)$, práce z $M=[1;-2;3]$ do $N=[2;3;4]$`,
+  k:[[R`rot F`,R`$R_y-Q_z=x-x=0,\ P_z-R_x=y-y=0,\ Q_x-P_y=z-z=0$ ✓`],
+   [R`Potenciál z P`,R`$V=\frac{x^3}{3}+xyz+g(y,z)$`],
+   [R`Dopočet`,R`$V_y=xz+g_y=y^2+xz\Rightarrow g=\frac{y^3}{3}+h(z)$; $V_z=xy+h'=z^2+xy\Rightarrow h=\frac{z^3}{3}$
+$$V=\frac{x^3+y^3+z^3}{3}+xyz$$`],
+   [R`Hodnota`,R`$V(N)=\frac{8+27+64}{3}+24=57$, $V(M)=\frac{1-8+27}{3}-6=\frac23$
+$$A=57-\frac23=\frac{169}{3}$$`]],v:R`\frac{169}{3}`}},
+
+{id:'drsep',topic:'drsep',g:'zk',t:'DR – separace proměnných',
+ kdy:R`Rovnici jde upravit na $y'=g(x)\cdot h(y)$ – „$x$ na jednu stranu, $y$ na druhou“.`,
+ postup:[R`Napiš $y'=\frac{dy}{dx}$.`,R`Rozděl: $\frac{dy}{h(y)}=g(x)\,dx$.`,R`Zintegruj obě strany, konstantu $C$ jen na jednu stranu.`,R`Vyjádři $y$ (konstanty přejmenuj: $e^C=K$).`],
+ pozor:[R`Konstanta patří **dovnitř**: $y=\operatorname{tg}(\arcsin x+C)$, ne $\operatorname{tg}(\arcsin x)+C$.`,R`$\ln|y|=\sqrt x+C\Rightarrow y=K e^{\sqrt x}$.`],
+ pr:{z:R`$2y'\sqrt x=y$`,
+  k:[[R`Separace`,R`$2\sqrt x\,\frac{dy}{dx}=y\Rightarrow\frac{dy}{y}=\frac{dx}{2\sqrt x}$`],
+   [R`Integrace`,R`$\ln|y|=\sqrt x+C$`],
+   [R`Vyjádření y`,R`$|y|=e^{C}e^{\sqrt x}\Rightarrow y=Ke^{\sqrt x}$`]],v:R`y=Ke^{\sqrt x}`}},
+
+{id:'drlin',topic:'drlin',g:'zk',t:'DR – lineární, variace konstanty',
+ kdy:R`Tvar $y'+p(x)\,y=q(x)$ – $y$ a $y'$ jen v první mocnině, bez součinu $y\cdot y'$.`,
+ postup:[R`**Homogenní** rovnice ($q=0$) separací: $y_h=C\,e^{-\int p\,dx}$.`,R`**Variace konstanty**: $y=C(x)\,e^{-\int p\,dx}$, dosaď do původní rovnice.`,R`Členy s $C(x)$ se odečtou, zbude $C'(x)=\dots$ → zintegruj, $+K$.`,R`Dosaď zpět; případně počáteční podmínka.`],
+ pozor:[R`Pokud se po dosazení $C(x)$ neodečte, je chyba v derivaci.`,R`Konstantu $K$ přičti u $C(x)$, ne až na konci.`],
+ pr:{z:R`$y'-2xy=2x\,e^{x^2},\quad y(0)=4$`,
+  k:[[R`Homogenní`,R`$y'=2xy\Rightarrow\frac{dy}{y}=2x\,dx\Rightarrow y=C\,e^{x^2}$`],
+   [R`Variace`,R`$y=C(x)e^{x^2},\ y'=C'e^{x^2}+2xC\,e^{x^2}$; dosazení: $C'e^{x^2}+2xCe^{x^2}-2xCe^{x^2}=2xe^{x^2}$`],
+   [R`C(x)`,R`$C'(x)=2x\Rightarrow C(x)=x^2+K$, tedy $y=(x^2+K)\,e^{x^2}$`],
+   [R`Podmínka`,R`$y(0)=K=4\Rightarrow y=(x^2+4)\,e^{x^2}$`]],v:R`y=(x^2+4)e^{x^2}`}},
+
+{id:'drex',topic:'drex',g:'zk',t:'DR – exaktní rovnice',
+ kdy:R`Tvar $M(x,y)\,dx+N(x,y)\,dy=0$ a platí $M_y=N_x$.`,
+ postup:[R`Ověř $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$.`,R`$f=\int M\,dx+g(y)$.`,R`$f_y=N$ → dopočítej $g(y)$.`,R`Řešení: $f(x,y)=C$.`],
+ pozor:[R`Stejný postup jako potenciál u nezávislosti na cestě.`],
+ pr:{z:R`$(2xy+3)\,dx+(x^2-1)\,dy=0$`,
+  k:[[R`Ověření`,R`$M_y=2x,\ N_x=2x$ ✓`],
+   [R`Integrace M`,R`$f=\int(2xy+3)\,dx=x^2y+3x+g(y)$`],
+   [R`Dopočet g`,R`$f_y=x^2+g'(y)=x^2-1\Rightarrow g=-y$`],
+   [R`Řešení`,R`$x^2y+3x-y=C$`]],v:R`x^2y+3x-y=C`}}
+];
+let THV={f:'z2',id:null};
+function theoOpen(id){
+  let ov=$('#theo');if(!ov){ov=el('div',{class:'theo',id:'theo',role:'dialog','aria-label':'Učení'});document.body.append(ov);ov.addEventListener('pointerdown',e=>e.stopPropagation());}
+  if(id)THV.id=id;ov.hidden=false;theoRender();mjLoad();
+}
+function theoClose(){const ov=$('#theo');if(ov)ov.hidden=true;}
+function theoRender(){
+  const ov=$('#theo');if(!ov)return;ov.innerHTML='';
+  const head=el('div',{class:'th-head'});
+  const back=el('button',{class:'ib th-back',title:'Seznam','aria-label':'Seznam témat'},ic('back'));back.onclick=()=>{THV.id=null;theoRender();};
+  head.append(back,el('b',{},ic('book')+'Učení – postupy a řešené příklady'));
+  const f=el('div',{class:'t-diff'});[['z2','2. zápočet'],['zk','Zkouška (vše)']].forEach(([k,l])=>{const b=el('button',{class:THV.f===k?'on':''},l);b.onclick=()=>{THV.f=k;theoRender();};f.append(b);});
+  const x=el('button',{class:'ib',title:'Zavřít','aria-label':'Zavřít'},ic('close'));x.onclick=theoClose;head.append(f,x);
+  const list=el('nav',{class:'th-list'}),main=el('article',{class:'th-main'});
+  const L=THEO.filter(l=>THV.f==='zk'||l.g==='z2');let lastT='';
+  L.forEach(l=>{const tt=tutTopic(l.topic).split(' – ')[0];if(tt!==lastT){list.append(el('div',{class:'th-grp'},esc(tt)));lastT=tt;}
+    const b=el('button',{class:l.id===THV.id?'on':''},esc(l.t));b.onclick=()=>{THV.id=l.id;theoRender();};list.append(b);});
+  const cur=THEO.find(l=>l.id===THV.id);
+  ov.classList.toggle('detail',!!cur);
+  if(cur){
+    const M=s=>{const r=tutMd(s);return r.html;};
+    main.append(el('h2',{},esc(cur.t)),el('div',{class:'th-tag'},cur.g==='z2'?'2. zápočet i zkouška':'jen zkouška'));
+    const sec=(h,html,cls)=>{const d=el('section',{class:'th-sec '+(cls||'')});d.append(el('h3',{},h));const c=el('div');c.innerHTML=html;d.append(c);main.append(d);};
+    sec('Jak to poznám',M(cur.kdy));
+    sec('Postup',`<ol>${cur.postup.map(p=>'<li>'+M(p)+'</li>').join('')}</ol>`);
+    sec('Na co si dát pozor',`<ul>${cur.pozor.map(p=>'<li>'+M(p)+'</li>').join('')}</ul>`,'warn');
+    const ex=el('section',{class:'th-sec ex'});ex.append(el('h3',{},'Řešený příklad'));
+    const z=el('div',{class:'th-z'});z.innerHTML='<b>Zadání:</b> '+M(cur.pr.z);ex.append(z);
+    cur.pr.k.forEach((k,i)=>{const d=el('div',{class:'th-step'});d.innerHTML=`<div class="th-n">${i+1}</div><div><b>${esc(k[0])}</b>${M(k[1])}</div>`;ex.append(d);});
+    const v=el('div',{class:'th-res'});v.innerHTML=M('**Výsledek:** $'+cur.pr.v+'$');ex.append(v);main.append(ex);
+    const act=el('div',{class:'th-act'});
+    const b1=el('button',{class:'pri'},ic('plus')+'<span>Zkusit podobný příklad</span>');b1.onclick=()=>theoTry(cur.topic,false);
+    const b2=el('button',{},ic('study')+'<span>Krok za krokem</span>');b2.onclick=()=>theoTry(cur.topic,true);
+    const i=L.indexOf(cur),nx=L[i+1];act.append(b1,b2);
+    if(nx){const b3=el('button',{},'<span>Další téma</span>'+ic('next'));b3.onclick=()=>{THV.id=nx.id;theoRender();};act.append(b3);}
+    main.append(act);
+  }else main.append(el('div',{class:'th-empty'},'<p><b>Vyberte téma vlevo.</b></p><p>Ke každému typu příkladu je tu: jak ho poznáte, postup v bodech, na co si dát pozor a celý řešený příklad. Nejdřív si to pročtěte, pak klepněte na <b>Zkusit podobný příklad</b>.</p>'));
+  ov.append(head,el('div',{class:'th-wrap'}));ov.lastChild.append(list,main);
+  mjTypeset(main).catch(()=>{});main.scrollTop=0;
+}
+/* z teorie rovnou do procvičování stejného tématu */
+async function theoTry(topic,guide){
+  theoClose();tutLoad();TUT.mode=topic;tutSave();
+  if(!nb||!nb.tutor)await openMathPractice();else tutOpen();
+  setTimeout(()=>{const s=document.querySelector('#tutor .t-head select');if(s)s.value=topic;tutProg();guide?tutGuide('guide'):tutNew(false);},nb&&nb.tutor?400:700);
 }
 
 function moreMenu(anchor){
@@ -5516,6 +5791,7 @@ $('#bPages').onclick=()=>togglePanel(!pagesOpen());$('#bPagesClose').onclick=()=
 $('#bGrid').innerHTML=ic('grid');$('#bGrid').onclick=openPageGrid;
 $('#bMarks').onclick=()=>{marksOnly=!marksOnly;$('#bMarks').setAttribute('aria-pressed',String(marksOnly));renderPanel();};
 $('#bAddPage').onclick=()=>addPage();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('#theo');if(o&&!o.hidden){theoClose();e.stopPropagation();}}},true);
 $('#bMore').onclick=e=>moreMenu(e.currentTarget);$('#bTutor').innerHTML=ic('cap')+'<span>Matika</span>';$('#bTutor').onclick=tutToggle;
 $('#bBack').onclick=closeNotebook;zenBtnInit();
 $('#bSide').onclick=()=>{LV.side=!LV.side;saveLV();renderLib();};
