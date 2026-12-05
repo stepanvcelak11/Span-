@@ -680,6 +680,14 @@ body.zen .zenbtn.on{display:flex}
 .t-msg.u{align-self:flex-end;background:var(--accent-2);color:#fff}
 .t-msg.task{border:1.5px solid var(--accent-2);background:var(--surface);max-width:100%}
 .t-msg p{margin:0 0 6px}.t-msg p:last-child{margin:0}
+.t-row{display:flex;gap:8px;align-items:flex-start;padding:3px 0;line-height:1.38}
+.t-row+.t-row{border-top:1px solid var(--line)}
+.t-row b{font-weight:700;margin-right:2px}
+.t-row.ok b{color:#1f7a5c}.t-row.bad b{color:#c62828}.t-row.fix b{color:#b26a00}.t-row.next b{color:#7c4ddb}
+.t-ri{flex:none;width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.t-ri svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.t-row.ok .t-ri{background:#2FA36B}.t-row.bad .t-ri{background:#E5484D}.t-row.fix .t-ri{background:#F2A900}.t-row.next .t-ri{background:#8E5CF6}
+.t-row.fix .t-ri svg{stroke-width:2.1}
 .t-msg ul{margin:4px 0 6px;padding-left:20px}.t-msg li{margin:2px 0}
 .t-msg code{font-size:13px;background:rgba(127,127,127,.15);padding:0 4px;border-radius:4px}
 .t-msg mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
@@ -4923,10 +4931,22 @@ function tutRender(){
 }
 function tutBubble(m){
   const d=el('div',{class:'t-msg '+(m.r==='u'?'u':'a')+(m.task?' task':'')});tutFill(d,m);return d;}
+/* odpověď kontroly: řádky ✅ ❌ 💡 ➡️ → vlastní kompaktní řádky s ikonami */
+const TUT_ROW={ok:['M5 12.5l4.2 4.2L19 7','Dobře'],bad:['M7 7l10 10M17 7L7 17','Chyba'],fix:['M9.5 18h5M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0012 3z','Oprava'],next:['M5 12h13M13 6l6 6-6 6','Dál']};
+function tutRows(t){
+  const re=/^\s*(✅|✔️?|❌|✖️?|💡|➡️|➡|→)\s*(?:\*\*)?(Dobře|Chyba|Oprava|Dál)?(?:\*\*)?\s*:?\s*(?:\*\*)?/;
+  const L=String(t).split('\n');if(!L.some(l=>re.test(l)&&/^\s*(✅|❌|💡|➡)/.test(l)))return null;
+  let out='',rest=[],svgs=[];
+  const flush=()=>{if(rest.join('').trim()){const r=tutMd(rest.join('\n'));out+=r.html;svgs.push(...r.svgs);}rest=[];};
+  L.forEach(l=>{const mm=l.match(re);if(!mm||!/^\s*(✅|✔|❌|✖|💡|➡|→)/.test(l)){rest.push(l);return;}flush();
+    const k={'✅':'ok','✔':'ok','✔️':'ok','❌':'bad','✖':'bad','✖️':'bad','💡':'fix','➡️':'next','➡':'next','→':'next'}[mm[1]]||'next';
+    const body=l.slice(mm[0].length).replace(/\*\*$/,'');
+    out+=`<div class="t-row ${k}"><span class="t-ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TUT_ROW[k][0]}"/></svg></span><div><b>${TUT_ROW[k][1]}</b> ${tutMd(body).html.replace(/^<p>|<\/p>$/g,'')}</div></div>`;});
+  flush();return {html:out,svgs};}
 function tutFill(d,m){
-  const R=tutMd(m.t||'');let h='';
+  const RR=m.r==='a'?tutRows(m.t||''):null,R=RR||tutMd(m.t||'');let h='';
   if(m.task)h+=`<div class="t-tag task">${esc(m.task)}</div>`;
-  if(m.st)h+=`<div class="t-tag ${m.st==='OK'?'ok':m.st==='CHYBA'?'bad':'wip'}">${m.st==='OK'?'✓ Správně':m.st==='CHYBA'?'✗ Je tu chyba':'… Rozpracováno'}</div>`;
+  if(m.st&&!RR)h+=`<div class="t-tag ${m.st==='OK'?'ok':m.st==='CHYBA'?'bad':'wip'}">${m.st==='OK'?'✓ Správně':m.st==='CHYBA'?'✗ Je tu chyba':'… Rozpracováno'}</div>`;
   if(m.img)h+=`<div class="t-att">${ic('image')}výřez stránky s výpočtem</div>`;
   d.innerHTML=h+R.html;
   d.querySelectorAll('.tsvg').forEach(x=>{const s=tutSvg(R.svgs[+x.dataset.i]);if(s)x.replaceWith(s);else x.remove();});
@@ -5122,7 +5142,7 @@ async function tutAct(kind,text){
   const nimg=img?img.length:0,imgs=nimg>1?`Na ${nimg} obrázcích (popořadě, výpočet pokračuje přes více stránek)`:'Na obrázku';
   const instr={
     check:G?`${imgs} je CELÝ můj dosavadní výpočet tohoto příkladu: nahoře zadání a osnova postupu, pod tím nadpisy kroků (barevné) a můj ruční výpočet. Kroky postupu (správné mezivýsledky jsou jen pro tebe):\n${G.steps.map((st,k)=>(k+1)+'. '+st.h+(st.u?' – úkol: '+st.u+' (správně: '+st.a+')':' – '+st.p)+(st.done==='ok'?' [už potvrzeno ✓]':st.done==='shown'?' [výsledek ukázán]':'')).join('\n')}\nTeď jsem podle aplikace u kroku ${G.i+1}, ale mohl jsem spočítat víc kroků najednou, klidně i celý příklad, a psát i mimo nadpisy kroků. Přečti a zkontroluj VŠECHNO, co je napsané (meze, transformace, Jakobián, integrace, dosazení, aritmetika). JAK KONTROLOVAT (dělej v duchu, NEPIŠ to): přepočítej můj výpočet řádek po řádku a u každého řádku ověř, jestli správně plyne z PŘEDCHOZÍHO MÉHO řádku (ne ze správného řešení). Chyba je PRVNÍ řádek, který z předchozího neplyne. Když je mezivýsledek správně a chyba vznikne až při další práci s ním, je ten mezivýsledek SPRÁVNĚ a chyba je až v tom dalším řádku – tak to i napiš. Pokud dál pokračuju s chybným číslem správným postupem, další řádky už za chyby nepočítej. NIKDY nepřemýšlej nahlas: žádné „počkej“, „vlastně“, „ne, je to“, žádné mezivýpočty ani opravy sebe sama – v odpovědi jsou jen hotové závěry.
-ODPOVĚZ PŘESNĚ V TOMTO TVARU (každý řádek krátký, max 1 věta; řádek, který nedává smysl, vynech):
+ODPOVĚZ PŘESNĚ V TOMTO TVARU, CO NEJSTRUČNĚJI (heslovitě, každý řádek max cca 10 slov; řádek, který nedává smysl, vynech – bez chyby nepiš ❌ ani 💡):
 ✅ Dobře: co mám správně (např. „kroky 1–2, kořeny $\\lambda=3,\\,-2$“).
 ❌ Chyba: v kterém kroku a OPIS mého chybného zápisu, např. „krok 3: $\\frac{4}{2}=1$“ (jen první chyba).
 💡 Oprava: co přesně udělat jinak – bez prozrazení správného výsledku.
@@ -5130,7 +5150,7 @@ ODPOVĚZ PŘESNĚ V TOMTO TVARU (každý řádek krátký, max 1 věta; řádek,
 Když něco nejde přečíst, napiš jen 1 krátkou otázku.
 Předposlední řádek: HOTOVO: čísla kroků, které mám celé a správně spočítané (např. HOTOVO: 1,2,3), nebo HOTOVO: -. Poslední řádek: STAV: OK (celý příklad hotový a správně), STAV: CHYBA nebo STAV: ROZPRACOVÁNO.`:`${imgs} je můj výpočet: nahoře zadání, pod ním můj ruční výpočet (může být rozpracovaný, i přes více stránek). Zkontroluj VŠECHNO, co je napsané, nejen poslední řádek. Kontroluj meze, transformace a Jakobián, integraci, dosazení, aritmetiku.
 JAK KONTROLOVAT (dělej v duchu, NEPIŠ to): přepočítej můj výpočet řádek po řádku a u každého řádku ověř, jestli správně plyne z PŘEDCHOZÍHO MÉHO řádku (ne ze správného řešení). Chyba je PRVNÍ řádek, který z předchozího neplyne. Když je mezivýsledek správně a chyba vznikne až při další práci s ním, je ten mezivýsledek SPRÁVNĚ a chyba je až v tom dalším řádku – tak to i napiš. Pokud dál pokračuju s chybným číslem správným postupem, další řádky už za chyby nepočítej. NIKDY nepřemýšlej nahlas: žádné „počkej“, „vlastně“, „ne, je to“, žádné mezivýpočty ani opravy sebe sama – v odpovědi jsou jen hotové závěry.
-ODPOVĚZ PŘESNĚ V TOMTO TVARU (každý řádek krátký, max 1 věta; řádek, který nedává smysl, vynech):
+ODPOVĚZ PŘESNĚ V TOMTO TVARU, CO NEJSTRUČNĚJI (heslovitě, každý řádek max cca 10 slov; řádek, který nedává smysl, vynech – bez chyby nepiš ❌ ani 💡):
 ✅ Dobře: co mám správně (např. „kroky 1–2, kořeny $\\lambda=3,\\,-2$“).
 ❌ Chyba: v kterém kroku a OPIS mého chybného zápisu, např. „krok 3: $\\frac{4}{2}=1$“ (jen první chyba).
 💡 Oprava: co přesně udělat jinak – bez prozrazení správného výsledku.
