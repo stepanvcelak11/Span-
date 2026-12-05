@@ -1921,10 +1921,12 @@ function eraseSeg(a,x,y,scale){
     a.dirty=D;}
   a.last=[x,y];a.cur=[x,y];
 }
+/* text od doučování (zadání, osnova, kroky) guma nesmaže */
+const isLocked=it=>!!it.lk||(it.t==='x'&&/^✎ /.test(it.text||''));
 function eraseAt(a,x,y,r){
   const page=a.page, mode=T.eraser.mode, hlOnly=T.eraser.hlOnly; let ch=false; const out=[];
   for(const it of page.items){
-    if(it.t!=='s'){ if(mode==='stroke'&&!hlOnly&&hitItem(it,x,y,r)){ch=true;continue;} out.push(it);continue;}
+    if(it.t!=='s'){ if(mode==='stroke'&&!hlOnly&&!isLocked(it)&&hitItem(it,x,y,r)){ch=true;continue;} out.push(it);continue;}
     if(hlOnly&&it.k!=='hl'){out.push(it);continue;}
     const b=it.bb; if(x<b[0]-r||x>b[2]+r||y<b[1]-r||y>b[3]+r){out.push(it);continue;}
     if(mode==='stroke'){if(strokeHit(it,x,y,r+it.w/2)){ch=true;continue;}out.push(it);continue;}
@@ -2047,7 +2049,9 @@ function buildSelBar(){
   selbar.append(b('dup','Duplikovat',dupSel),b('copy','Kopírovat',()=>copySel(false)),b('cut','Vyjmout',()=>copySel(true)),b('front','Do popředí',()=>orderSel(1)),b('backl','Do pozadí',()=>orderSel(-1)),b('trash','Smazat',delSel,'del'),b('check','Hotovo',clearSel));
 }
 function recolorSel(c){if(!sel)return;snapItems(sel.page);sel.page.items=sel.page.items.map(it=>sel.ids.has(it.id)&&it.t!=='i'?Object.assign({},it,{c}):it);bumpFav(c);changed();render();}
-function delSel(){if(!sel)return;snapItems(sel.page);sel.page.items=sel.page.items.filter(it=>!sel.ids.has(it.id));clearSel();changed();render();}
+function delSel(){if(!sel)return;const lk=sel.page.items.filter(it=>sel.ids.has(it.id)&&isLocked(it)),all=lk.length===sel.ids.size;
+  snapItems(sel.page);sel.page.items=sel.page.items.filter(it=>!sel.ids.has(it.id)||(!all&&isLocked(it)));clearSel();changed();render();
+  if(lk.length&&!all)toast('Zadání od doučování zůstalo – smažete ho, když ho vyberete samotné.');}
 function dupSel(){if(!sel)return;const page=sel.page;snapItems(page);const cp=selItems().map(it=>transformItem(Object.assign({},it,{id:uid()}),Tm(24,24)));page.items=page.items.concat(cp);changed();makeSel(page,cp.map(i=>i.id));}
 function copySel(cut){if(!sel)return;clip=JSON.parse(JSON.stringify(selItems()));toast(cut?'Vyjmuto':'Zkopírováno');if(cut)delSel();}
 function orderSel(dir){if(!sel)return;snapItems(sel.page);const a=sel.page.items.filter(it=>sel.ids.has(it.id)),r=sel.page.items.filter(it=>!sel.ids.has(it.id));sel.page.items=dir>0?r.concat(a):a.concat(r);changed();render();}
@@ -4490,7 +4494,7 @@ function openHelp(){
   modal('Jak ovládat Span',b=>{b.innerHTML=`<ul class="help">
 <li><b>Kolečko nástrojů:</b> přiložte pero a chvíli ho nechte stát. Kolem hrotu se objeví kolečko – přejeďte perem na nástroj, barvu nebo tloušťku a zvedněte. Boční tlačítko pera otevře kolečko okamžitě.</li>
 <li><b>Čistá obrazovka:</b> dvojklep prstem (nebo klávesa F, nebo ⋯ → Čistá obrazovka) skryje všechny lišty. Zůstane jen malé průhledné tlačítko – tažením ho přesunete, klepnutím otevřete <i>panel ovládání</i> s nástroji, barvami, tloušťkami, stránkami a nastavením. Panel jde dát i do kolečka nebo na boční tlačítko pera (Nastavení → Ovládání perem).</li>
-<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. <b>Vzor postupu</b>: lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy nad polem zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Méně častá tlačítka (příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>Více</b>.</li>
+<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. <b>Vzor postupu</b>: lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy nad polem zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Méně častá tlačítka (příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>Více</b>. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je).</li>
 <li><b>Písmeno = nástroj:</b> napište samostatné velké písmeno a pero na konci chvilku podržte – <b>G</b> guma, <b>F</b> fix (stačí i obrácené L „Γ“ – F bez prostřední čárky), <b>L</b> laso, <b>P</b> pero, <b>Z</b> zvýrazňovač, <b>T</b> text (stačí i L hlavou dolů a zrcadlově „┐“). Písmeno zmizí. Přiřazení změníte v Nastavení → Ovládání perem.</li>
 <li><b>Stránky na šířku:</b> pod poslední stránkou jsou tlačítka Přidat stránku / Na šířku; otočení stávající stránky je v ⋯.</li>
 <li><b>Přesný tvar:</b> nakreslete kruh, čáru, obdélník nebo trojúhelník a na konci pero podržte – tah se srovná.</li>
@@ -5018,7 +5022,7 @@ function tutSheet(steps){
   const c=TUT.cur;if(!c||!nb)return;if(editing)commitText();
   let i=curPageIndex(),page=nb.pages[i];
   if(page.items.length||page.bg){addPage(nb.pages.length);i=nb.pages.length-1;page=nb.pages[i];}
-  const add=[],X=(y,text,col,sz,b)=>{const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:sz,c:col,f:'sans',b:!!b,i:false,text:tutPlain(text)};add.push(it);return it;};
+  const add=[],X=(y,text,col,sz,b)=>{const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:sz,c:col,f:'sans',b:!!b,i:false,lk:1,text:tutPlain(text)};add.push(it);return it;};
   const t=X(60,'✎ '+tutTopic(c.topic)+'\n'+(c.text||c.zadani),'#2a4a7f',21);
   const tl=(c.text||c.zadani).split('\n').length+1;let y=60+tl*30+24;
   if(steps.length){c.outline=X(y,'Postup:\n'+steps.map((s,k)=>(k+1)+'. '+s.h).join('\n'),'#6b7280',17).id;y+=(steps.length+1)*25+10;}
@@ -5037,7 +5041,7 @@ function tutWrite(text,color){
   const low=page.items.reduce((m,o)=>{try{return Math.max(m,getBounds(o)[3]);}catch(e){return m;}},0);
   let y=Math.max(70,low+46);const n=text.split('\n').length;
   if(y+n*30>page.h-140){addPage(i+1);page=nb.pages[i+1];y=70;}
-  text=tutPlain(text);const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:19,c:color,f:'sans',b:false,i:false,text};
+  text=tutPlain(text);const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:19,c:color,f:'sans',b:false,i:false,lk:1,text};
   const before=page.items;page.items=page.items.concat([it]);pushUndo({k:'items',pid:page.id,items:before});changed();
   g.pid=page.id;if(!HL()){oy=-(page._top+y-30)*z+(S.zen?40:96)+(innerWidth<900?150:110);clampView();}render();
   return {pid:page.id,y:y-6};
@@ -5070,7 +5074,7 @@ function tutPlace(manual){
   const low=page.items.reduce((m,o)=>{try{return Math.max(m,getBounds(o)[3]);}catch(e){return m;}},0);
   const vy0=HL()?0:(-oy)/z-page._top;let y=Math.max(70,vy0+40,low?low+60:70);
   if(y>page.h-300){addPage(i+1);i=i+1;page=nb.pages[i];y=70;}
-  const txt=tutPlain(c.text||c.zadani);const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:21,c:'#2a4a7f',f:'sans',b:false,i:false,text:'✎ '+tutTopic(c.topic)+'\n'+txt};
+  const txt=tutPlain(c.text||c.zadani);const it={t:'x',id:uid(),x:60,y,w:page.w-120,s:21,c:'#2a4a7f',f:'sans',b:false,i:false,lk:1,text:'✎ '+tutTopic(c.topic)+'\n'+txt};
   const before=page.items;page.items=page.items.concat([it]);pushUndo({k:'items',pid:page.id,items:before});changed();
   c.place={pid:page.id,y:y-6,tid:it.id};tutSave();
   if(!HL()){oy=-(page._top+y-30)*z+(S.zen?40:96);clampView();}
