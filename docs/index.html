@@ -659,8 +659,13 @@ body.zen .zenbtn.on{display:flex}
 .t-head b svg{width:20px;height:20px;color:var(--accent-2)}
 .t-head select{max-width:150px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:0 6px}
 .t-head .ib{width:34px;height:34px}
-.t-prog{font-size:12px;color:var(--muted);padding:6px 14px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.t-prog span{flex:1;min-width:120px}
+.t-prog{font-size:12px;color:var(--muted);padding:7px 10px 7px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.t-prog>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.t-pill svg{width:14px;height:14px;opacity:.7}
+.t-sw{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.t-sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s var(--ease-out)}
+.t-pill.on .t-sw{background:var(--accent-2)}.t-pill.on .t-sw::after{transform:translateX(12px)}
 .t-diff{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .t-diff button{border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:6px 9px;min-height:32px;cursor:pointer}
 .t-diff button+button{border-left:1px solid var(--line)}
@@ -680,9 +685,7 @@ body.zen .zenbtn.on{display:flex}
 .t-ref-e{color:var(--muted)}
 .t-ref mjx-container[display="true"]{margin:4px 0!important;overflow-x:auto;overflow-y:hidden}
 .t-acts button.on{border-color:#8E5CF6;color:#8E5CF6}
-.t-wr{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;white-space:nowrap}
-.t-wr.on{border-color:#c2410c;color:#c2410c}
-.t-quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.t-quick::-webkit-scrollbar{display:none}
+.t-quick{display:none;gap:6px;overflow-x:auto;scrollbar-width:none}.t-foot.qk .t-quick{display:flex}.t-quick::-webkit-scrollbar{display:none}
 .t-quick button{flex:none;height:30px;padding:0 11px;border-radius:15px;border:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600}
 .t-quick button:disabled{opacity:.4}
 .tutor.min .t-ref{display:none}
@@ -709,11 +712,18 @@ body.zen .zenbtn.on{display:flex}
 .t-tag.task{background:var(--accent-soft);color:var(--accent-ink)}
 .t-tag.ok{background:#d8f3dc;color:#1b6e2e}.t-tag.bad{background:#fde2e1;color:#a4161a}.t-tag.wip{background:#fff1cc;color:#8a5a00}
 .t-att{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.85;margin-bottom:3px}.t-att svg{width:14px;height:14px}
-.t-foot{border-top:1px solid var(--line);padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
-.t-acts{display:flex;flex-wrap:wrap;gap:6px}
-.t-acts button{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 9px;border-radius:17px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;font-weight:600}
-.t-acts button.pri{background:var(--accent-2);border-color:transparent;color:#fff}
-.t-acts button svg{width:16px;height:16px}
+.t-foot{border-top:1px solid var(--line);padding:10px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.t-acts{display:flex;gap:6px}
+.t-acts button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 6px;border-radius:13px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;font-weight:650;white-space:nowrap;min-width:0;flex:1 1 0;transition:transform .12s var(--ease-out),opacity .2s}
+.t-acts button span{overflow:hidden;text-overflow:ellipsis}
+.t-acts button[hidden]{display:none}
+.t-acts.g4 #tNew{flex:0 0 44px}.t-acts.g4 #tNew span{display:none}
+.t-acts button:active:not(:disabled){transform:scale(.96)}
+.t-acts button.pri{background:var(--accent-2);border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.t-acts button.hint svg{color:#F2A900}
+.t-acts button svg{width:18px;height:18px;flex:none}
+.t-in .t-mo{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.t-in .t-mo.on{color:#8E5CF6;border-color:#8E5CF6}
 .t-acts button:disabled{opacity:.4}
 .t-in{display:flex;gap:6px;align-items:flex-end}
 .t-in textarea{flex:1;resize:none;min-height:40px;max-height:120px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:14.5px;padding:9px 11px}
@@ -1015,6 +1025,7 @@ const IC={
  chart:'<path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="10" width="3" height="7"/>',
  palette:'<path d="M12 3a9 9 0 100 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 004-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'
 };
+IC.blank='';IC.chevu='<path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';IC.chev='<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
 const ic=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
 /* ---------- úložiště ---------- */
@@ -4518,7 +4529,7 @@ function openHelp(){
   modal('Jak ovládat Span',b=>{b.innerHTML=`<ul class="help">
 <li><b>Kolečko nástrojů:</b> přiložte pero a chvíli ho nechte stát. Kolem hrotu se objeví kolečko – přejeďte perem na nástroj, barvu nebo tloušťku a zvedněte. Boční tlačítko pera otevře kolečko okamžitě.</li>
 <li><b>Čistá obrazovka:</b> dvojklep prstem (nebo klávesa F, nebo ⋯ → Čistá obrazovka) skryje všechny lišty. Zůstane jen malé průhledné tlačítko – tažením ho přesunete, klepnutím otevřete <i>panel ovládání</i> s nástroji, barvami, tloušťkami, stránkami a nastavením. Panel jde dát i do kolečka nebo na boční tlačítko pera (Nastavení → Ovládání perem).</li>
-<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b>: Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. <b>Vzor postupu</b>: lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy nad polem zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Méně častá tlačítka (příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>Více</b>. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je). Přepínač <b>✎ Kroky do sešitu</b> (pod obtížností) vypne psaní nadpisů kroků a mezivýsledků do sešitu – počítáte po svém, další krok uvidíte v chatu a hotové kroky se odškrtnou v osnově.</li>
+<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b> (v nabídce ⋯): Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. <b>Vzor postupu</b> (v nabídce ⋯ vlevo od pole zprávy): lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy se ukážou po klepnutí do pole zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Dole jsou jen hlavní tlačítka <b>Nový příklad</b>, <b>Nápověda</b> a <b>Zkontroluj</b>; ostatní (vzor postupu, krok za krokem, příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>⋯</b> vlevo od pole zprávy. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je). Přepínač <b>Kroky do sešitu</b> (nahoře vedle obtížnosti) vypne psaní nadpisů kroků a mezivýsledků do sešitu – počítáte po svém, další krok uvidíte v chatu a hotové kroky se odškrtnou v osnově.</li>
 <li><b>Písmeno = nástroj:</b> napište samostatné velké písmeno a pero na konci chvilku podržte – <b>G</b> guma, <b>F</b> fix (stačí i obrácené L „Γ“ – F bez prostřední čárky), <b>L</b> laso, <b>P</b> pero, <b>Z</b> zvýrazňovač, <b>T</b> text (stačí i L hlavou dolů a zrcadlově „┐“). Písmeno zmizí. Přiřazení změníte v Nastavení → Ovládání perem.</li>
 <li><b>Stránky na šířku:</b> pod poslední stránkou jsou tlačítka Přidat stránku / Na šířku; otočení stávající stránky je v ⋯.</li>
 <li><b>Přesný tvar:</b> nakreslete kruh, čáru, obdélník nebo trojúhelník a na konci pero podržte – tah se srovná.</li>
@@ -4861,7 +4872,7 @@ function tutBuild(){
   sel_.append(new Option('Zkouška – chytrý mix všech témat','zk'));
   const og=el('optgroup',{label:'Jen jedno téma'});TUT_TOPICS.forEach(t=>og.append(new Option(t[1],t[0])));sel_.append(og);
   sel_.value=TUT.mode;sel_.onchange=()=>{TUT.mode=sel_.value;tutSave();tutProg();};
-  const bMin=el('button',{class:'ib',title:'Sbalit','aria-label':'Sbalit'},ic('down'));bMin.onclick=()=>{p.classList.toggle('min');bMin.innerHTML=ic(p.classList.contains('min')?'up':'down');tutRoom(true,true);};
+  const bMin=el('button',{class:'ib',title:'Sbalit','aria-label':'Sbalit'},ic('chev'));bMin.onclick=()=>{p.classList.toggle('min');bMin.innerHTML=ic(p.classList.contains('min')?'chevu':'chev');tutRoom(true,true);};
   const bClr=el('button',{class:'ib',title:'Vymazat konverzaci','aria-label':'Vymazat konverzaci'},ic('trash'));
   bClr.onclick=async()=>{if(!TUT.msgs.length)return;const ok=await modal('Vymazat konverzaci?',b=>b.append(el('p',{},'Smaže se chat i aktuální příklad. Přehled úspěšnosti zůstane.')),[{label:'Zrušit'},{label:'Vymazat',cls:'primary',value:true}]);if(ok){TUT.msgs=[];TUT.cur=null;tutSave();tutRender();}};
   const bX=el('button',{class:'ib',title:'Zavřít','aria-label':'Zavřít doučování'},ic('close'));bX.onclick=tutClose;
@@ -4873,19 +4884,22 @@ function tutBuild(){
   const foot=el('div',{class:'t-foot'});
   const acts=el('div',{class:'t-acts',id:'tActs'});
   const A=(id,icn,l,fn,cls)=>{const b=el('button',{id,class:cls||''},ic(icn)+'<span>'+esc(l)+'</span>');b.onclick=fn;acts.append(b);};
-  A('tNew','plus','Nový příklad',()=>tutNew(false),'pri');A('tCheck','check','Zkontroluj',()=>tutAct('check'),'pri');A('tNext','next','Další krok',()=>tutStep(),'pri');A('tHint','help','Nápověda',()=>tutAct('hint'));A('tRefB','book','Vzor postupu',()=>{TUT.ref=!TUT.ref;tutSave();tutRefRender(true);});A('tGuide','study','Krok za krokem',()=>tutGuide('guide'));
-  A('tMore','more','Více',()=>{const c=TUT.cur,off=p.classList.contains('offline'),L=[['book','Příklad ze cvičení',()=>tutNew(true)]];
-    if(c&&!off&&!tutBusy)L.push(['outline','Celý postup řešení',()=>tutAct('solution')],['shape','Nakreslit oblast',()=>tutAct('draw')]);
-    if(c&&c.vysledek)L.push(['star','Ukázat výsledek',tutResult]);if(c)L.push(['text','Zadání na stránku',()=>tutPlace(true)]);menuPop($('#tMore'),L);});
+  A('tNew','plus','Nový příklad',()=>tutNew(false));A('tHint','help','Nápověda',()=>tutAct('hint'),'hint');A('tNext','next','Další krok',()=>tutStep());A('tCheck','check','Zkontroluj',()=>tutAct('check'),'pri');
   const inp=el('div',{class:'t-in'});const ta_=el('textarea',{rows:'1',placeholder:'Zeptejte se na cokoli k příkladu…','aria-label':'Zpráva'});
   ta_.addEventListener('input',()=>{ta_.style.height='auto';ta_.style.height=Math.min(120,ta_.scrollHeight)+'px';});
   ta_.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
   const bs=el('button',{id:'tSend','aria-label':'Odeslat',title:'Odeslat'},ic('send'));
   const send=()=>{if(tutBusy){tutBusy.abort();return;}const t=ta_.value.trim();if(!t)return;ta_.value='';ta_.style.height='auto';tutAct('chat',t);};bs.onclick=send;
-  inp.append(ta_,bs);
+  const bm=el('button',{id:'tMore',class:'t-mo','aria-label':'Další možnosti',title:'Další možnosti'},ic('more'));
+  bm.onclick=()=>{const c=TUT.cur,off=p.classList.contains('offline'),L=[['book',TUT.ref?'Skrýt vzor postupu':'Zobrazit vzor postupu',()=>{TUT.ref=!TUT.ref;tutSave();tutRefRender(true);}]];
+    if(!off&&!tutBusy)L.push(['study','Krok za krokem s AI',()=>tutGuide('guide')]);L.push(['book','Příklad ze cvičení',()=>tutNew(true)]);
+    if(c&&!off&&!tutBusy)L.push('-',['outline','Celý postup řešení',()=>tutAct('solution')],['shape','Nakreslit oblast',()=>tutAct('draw')]);
+    if(c&&c.vysledek)L.push(['star','Ukázat výsledek',tutResult]);if(c)L.push(['text','Zadání na stránku',()=>tutPlace(true)]);menuPop(bm,L);};
+  inp.append(bm,ta_,bs);
+  ta_.addEventListener('focus',()=>foot.classList.add('qk'));ta_.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==ta_)foot.classList.remove('qk');},250));
   const qk=el('div',{class:'t-quick',id:'tQuick'});
   [['Nevím, jak začít','Nevím, jak tento příklad začít. Poraď mi první krok podle postupu.'],['Co je další krok?','Co mám teď udělat jako další krok? Řekni mi jen ten jeden krok.'],['Vysvětli jednoduše','Vysvětli mi jednoduše a krok po kroku, co se v tomhle kroku děje a proč.'],['Jak to bylo ve vzoru?','Ukaž mi, jak se tento krok dělal v řešeném vzorovém příkladu, a jak to přenést na můj příklad.']]
-    .forEach(([l,q])=>{const b=el('button',{},esc(l));b.onclick=()=>{if(!tutBusy)tutAct('chat',q);};qk.append(b);});
+    .forEach(([l,q])=>{const b=el('button',{},esc(l));b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{if(!tutBusy){foot.classList.remove('qk');ta_.blur();tutAct('chat',q);}};qk.append(b);});
   foot.append(acts,qk,inp);
   p.append(tutGrip(p),h,prog,ref,body,foot);p.addEventListener('pointerdown',e=>e.stopPropagation());
   $('#editor').append(p);return p;
@@ -4896,7 +4910,7 @@ function tutRefCtx(topic){const L=THEO.filter(x=>x.topic===topic);if(!L.length)r
 /* Vzor postupu: lekce k aktuálnímu tématu připnutá v panelu – při počítání je pořád po ruce */
 function tutRefTopic(){return (TUT.cur&&TUT.cur.topic)||(TUT_TOPICS.some(t=>t[0]===TUT.mode)?TUT.mode:null);}
 function tutRefRender(force){
-  const box=$('#tRef');if(!box||!TUT)return;const btn=$('#tRefB');if(btn)btn.classList.toggle('on',!!TUT.ref);
+  const box=$('#tRef');if(!box||!TUT)return;const btn=$('#tMore');if(btn)btn.classList.toggle('on',!!TUT.ref);
   const tp=tutRefTopic();
   if(tp&&tp!==TUT.refTopic){const l=THEO.find(x=>x.topic===tp);if(l){TUT.refId=l.id;TUT.refTopic=tp;tutSave();}}
   let L=THEO.find(x=>x.id===TUT.refId);
@@ -4923,15 +4937,18 @@ function tutRefRender(force){
   box.append(c);mjTypeset(c).catch(()=>{});
 }
 function tutProg(){const e=$('#tProg');if(!e)return;e.innerHTML='';const sp=el('span');e.append(sp);
-  const wb=el('button',{class:'t-wr'+(TUT.wr!==false?' on':''),title:'Psát nadpisy kroků a mezivýsledky do sešitu','aria-pressed':String(TUT.wr!==false)},(TUT.wr!==false?'✎ Kroky do sešitu: zap':'✎ Kroky do sešitu: vyp'));
-  wb.onclick=()=>{TUT.wr=TUT.wr===false;tutSave();tutProg();toast(TUT.wr?'Nadpisy kroků budu psát do sešitu':'Kroky do sešitu nepíšu – počítejte po svém, kroky uvidíte v chatu a v osnově');};
-  const dv=el('div',{class:'t-diff',role:'group','aria-label':'Obtížnost'});['1','2','3','auto'].forEach(k=>{const b=el('button',{class:TUT.diff===k?'on':'',title:k==='auto'?'Začne lehce a podle úspěchu přidává':'Obtížnost: '+TUT_DN[k]},TUT_DN[k]+(k==='auto'&&TUT.diff==='auto'?' ('+TUT_DN[TUT.lvl||1].toLowerCase()+')':''));b.onclick=()=>{TUT.diff=k;if(k==='auto'){TUT.lvl=TUT.lvl||1;TUT.streak=0;}tutSave();tutProg();};dv.append(b);});e.append(dv,wb);const pool=tutPool();let ok=0,bad=0;pool.forEach(id=>{const q=TUT.prog[id]||{};ok+=q.ok||0;bad+=q.bad||0;});
+  const dl=TUT_DN[TUT.diff]+(TUT.diff==='auto'?' · '+TUT_DN[TUT.lvl||1].toLowerCase():'');
+  const dv=el('button',{class:'t-pill',title:'Obtížnost','aria-label':'Obtížnost: '+dl},'<span>'+esc(dl)+'</span>'+ic('chev'));
+  dv.onclick=()=>menuPop(dv,['1','2','3','auto'].map(k=>[TUT.diff===k?'check':'blank',k==='auto'?'Postupně (podle úspěchu)':TUT_DN[k],()=>{TUT.diff=k;if(k==='auto'){TUT.lvl=TUT.lvl||1;TUT.streak=0;}tutSave();tutProg();}]));
+  const on=TUT.wr!==false,wb=el('button',{class:'t-pill'+(on?' on':''),title:'Psát nadpisy kroků a mezivýsledky do sešitu',role:'switch','aria-checked':String(on)},'<span>Kroky do sešitu</span><i class="t-sw"></i>');
+  wb.onclick=()=>{TUT.wr=TUT.wr===false;tutSave();tutProg();toast(TUT.wr?'Nadpisy kroků budu psát do sešitu':'Kroky do sešitu nepíšu – počítejte po svém, kroky uvidíte v chatu');};
+  e.append(dv,wb);const pool=tutPool();let ok=0,bad=0;pool.forEach(id=>{const q=TUT.prog[id]||{};ok+=q.ok||0;bad+=q.bad||0;});
   const weak=pool.filter(id=>(TUT.prog[id]||{}).bad>((TUT.prog[id]||{}).ok||0)).map(tutTopic);
-  sp.textContent=(ok||bad?`Správně ${ok} · s chybou ${bad}`:'Zatím nic spočítáno')+(weak.length?' · procvičit: '+weak.slice(0,2).join(', '):'');}
+  sp.textContent=ok||bad?`✓ ${ok} · ✗ ${bad}`:'';sp.title=(ok||bad?`Správně ${ok}, s chybou ${bad}`:'')+(weak.length?' · procvičit: '+weak.join(', '):'');}
 function tutButtons(){const p=$('#tutor');if(!p)return;const off=p.classList.contains('offline'),c=TUT.cur;
   const set=(id,dis)=>{const b=$('#'+id);if(b)b.disabled=!!dis;};
   tutRefRender();document.querySelectorAll('#tQuick button').forEach(b=>b.disabled=off||!!tutBusy);
-  set('tNew',!!tutBusy);set('tGuide',off||!!tutBusy);{const g=c&&c.guide,nx=$('#tNext');if(nx){nx.hidden=!g||!!g.end;nx.disabled=!!tutBusy;}}set('tBank',!!tutBusy);set('tCheck',off||!c||tutBusy);set('tHint',off||!c||tutBusy);set('tSol',off||!c||tutBusy);set('tDraw',off||!c||tutBusy);set('tRes',!c||!c.vysledek);set('tPut',!c);
+  set('tNew',!!tutBusy);set('tGuide',off||!!tutBusy);{const g=c&&c.guide,nx=$('#tNext');if(nx){nx.hidden=!g||!!g.end;nx.disabled=!!tutBusy;nx.parentNode.classList.toggle('g4',!nx.hidden);}}set('tBank',!!tutBusy);set('tCheck',off||!c||tutBusy);set('tHint',off||!c||tutBusy);set('tSol',off||!c||tutBusy);set('tDraw',off||!c||tutBusy);set('tRes',!c||!c.vysledek);set('tPut',!c);
   const t=$('#tutor textarea');if(t){t.disabled=off;t.placeholder=off?'Chat s Claudem funguje jen v aplikaci otevřené na claude.ai':'Zeptejte se na cokoli k příkladu…';}
   const s=$('#tSend');if(s){s.disabled=off;s.innerHTML=ic(tutBusy?'close':'send');s.title=tutBusy?'Zastavit':'Odeslat';}}
 function tutWelcome(){
@@ -6142,7 +6159,7 @@ try{navigator.getBattery&&navigator.getBattery().then(b=>{const up=()=>{const lo
    po prvním otevření s internetem pak vše funguje bez připojení.
    ========================================================= */
 function offlineCapable(){return 'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname);}
-const APP_BUILD='5. 12. 2026 22:14';
+const APP_BUILD='5. 12. 2026 22:21';
 function updateBar(){if($('#updBar'))return;const b=el('div',{class:'upd-bar',id:'updBar',role:'status'},'<span>Je připravená nová verze Spanu</span>');
   const go=el('button',{class:'btn primary'},'Obnovit');go.onclick=async()=>{try{commitText();savePos();await flushSaveNow();}catch(e){}location.reload();};
   const no=el('button',{class:'ib','aria-label':'Později'},ic('close'));no.onclick=()=>b.remove();b.append(go,no);document.body.append(b);}
