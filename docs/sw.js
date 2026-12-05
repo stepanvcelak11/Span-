@@ -1,5 +1,5 @@
 // Span – offline režim: po prvním otevření s internetem funguje aplikace celá i bez připojení
-const VER = '7f331ff25c';
+const VER = '0bc47d32c2';
 const CACHE = 'span-' + VER, LIBS = 'span-libs-2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 // knihovny pro PDF, tabulky (Excel), grafy jsou přibalené ve složce lib/ – uloží se hned při instalaci

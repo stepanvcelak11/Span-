@@ -1922,7 +1922,9 @@ function eraseSeg(a,x,y,scale){
   a.last=[x,y];a.cur=[x,y];
 }
 /* text od doučování (zadání, osnova, kroky) guma nesmaže */
-const isLocked=it=>!!it.lk||(it.t==='x'&&/^✎ /.test(it.text||''));
+const TUT_COLS=new Set(['#2a4a7f','#6b7280','#c2410c','#1f7a5c','#2a2f3a']);
+/* i starší texty od doučování (před zavedením příznaku): stejné písmo, okraj a barvy */
+const isLocked=it=>!!it.lk||(it.t==='x'&&(/^✎ /.test(it.text||'')||(it.x===60&&it.f==='sans'&&TUT_COLS.has(it.c)&&/^(\d+\. |→ |Výsledek: |Postup:)/.test(it.text||''))));
 function eraseAt(a,x,y,r){
   const page=a.page, mode=T.eraser.mode, hlOnly=T.eraser.hlOnly; let ch=false; const out=[];
   for(const it of page.items){

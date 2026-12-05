@@ -1934,7 +1934,9 @@ function eraseSeg(a,x,y,scale){
   a.last=[x,y];a.cur=[x,y];
 }
 /* text od doučování (zadání, osnova, kroky) guma nesmaže */
-const isLocked=it=>!!it.lk||(it.t==='x'&&/^✎ /.test(it.text||''));
+const TUT_COLS=new Set(['#2a4a7f','#6b7280','#c2410c','#1f7a5c','#2a2f3a']);
+/* i starší texty od doučování (před zavedením příznaku): stejné písmo, okraj a barvy */
+const isLocked=it=>!!it.lk||(it.t==='x'&&(/^✎ /.test(it.text||'')||(it.x===60&&it.f==='sans'&&TUT_COLS.has(it.c)&&/^(\d+\. |→ |Výsledek: |Postup:)/.test(it.text||''))));
 function eraseAt(a,x,y,r){
   const page=a.page, mode=T.eraser.mode, hlOnly=T.eraser.hlOnly; let ch=false; const out=[];
   for(const it of page.items){
@@ -6101,7 +6103,7 @@ try{navigator.getBattery&&navigator.getBattery().then(b=>{const up=()=>{const lo
    po prvním otevření s internetem pak vše funguje bez připojení.
    ========================================================= */
 function offlineCapable(){return 'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname);}
-const APP_BUILD='5. 12. 2026 21:43';
+const APP_BUILD='5. 12. 2026 21:45';
 function updateBar(){if($('#updBar'))return;const b=el('div',{class:'upd-bar',id:'updBar',role:'status'},'<span>Je připravená nová verze Spanu</span>');
   const go=el('button',{class:'btn primary'},'Obnovit');go.onclick=async()=>{try{commitText();savePos();await flushSaveNow();}catch(e){}location.reload();};
   const no=el('button',{class:'ib','aria-label':'Později'},ic('close'));no.onclick=()=>b.remove();b.append(go,no);document.body.append(b);}
