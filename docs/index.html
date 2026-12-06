@@ -624,6 +624,7 @@ body.no-tools .fbar.fc{display:none}
 .th-sp{flex:1}
 .th-plan ol{margin:6px 0 0;padding-left:22px}.th-plan li{margin:5px 0}
 .th-q{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface-2)}.th-q summary{padding:10px 12px;cursor:pointer;font-weight:600;list-style:none}.th-q summary::-webkit-details-marker{display:none}.th-q[open] summary{border-bottom:1px solid var(--line)}.th-qa{padding:4px 12px 8px}.th-qa p{margin:7px 0}
+.th-t{padding:10px 12px}.th-th{margin-bottom:4px}.th-tz{margin:4px 0 8px}.th-sol{margin-top:8px;border-top:1px solid var(--line)}.th-sol summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--accent-2)}.th-sol ol{margin:4px 0 4px;padding-left:20px}.th-sol li{margin:4px 0}
 .th-sm{color:var(--muted);margin:0 0 8px}
 .th-rd{display:flex;flex-direction:column;gap:4px}
 .th-rr{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:10px;background:var(--surface-2)}
@@ -4531,7 +4532,7 @@ function openHelp(){
   modal('Jak ovládat Span',b=>{b.innerHTML=`<ul class="help">
 <li><b>Kolečko nástrojů:</b> přiložte pero a chvíli ho nechte stát. Kolem hrotu se objeví kolečko – přejeďte perem na nástroj, barvu nebo tloušťku a zvedněte. Boční tlačítko pera otevře kolečko okamžitě.</li>
 <li><b>Čistá obrazovka:</b> dvojklep prstem (nebo klávesa F, nebo ⋯ → Čistá obrazovka) skryje všechny lišty. Zůstane jen malé průhledné tlačítko – tažením ho přesunete, klepnutím otevřete <i>panel ovládání</i> s nástroji, barvami, tloušťkami, stránkami a nastavením. Panel jde dát i do kolečka nebo na boční tlačítko pera (Nastavení → Ovládání perem).</li>
-<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b> (v nabídce ⋯): Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: <b>Sada 12 – zkoušky z minulých let</b> (30 úloh podle skutečných zadání 2018–2019 a BAA010 včetně teoretických otázek, jen z probrané látky), Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. Teoretické otázky (Greenova věta, nezávislost na cestě, postupy pro DR) najdete s odpovědmi i na úvodní stránce Učení. <b>Vzor postupu</b> (tlačítko s knihou dole mezi Nápovědou a Zkontroluj, jedním klepnutím zobrazit/skrýt): lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy se ukážou po klepnutí do pole zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Dole jsou jen hlavní tlačítka <b>Nový příklad</b>, <b>Nápověda</b>, <b>Vzor postupu</b> (kniha) a <b>Zkontroluj</b>; ostatní (krok za krokem, příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>⋯</b> vlevo od pole zprávy. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je). Přepínač <b>Kroky do sešitu</b> (nahoře vedle obtížnosti) vypne psaní nadpisů kroků a mezivýsledků do sešitu – počítáte po svém, další krok uvidíte v chatu a hotové kroky se odškrtnou v osnově.</li>
+<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b> (v nabídce ⋯): Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: <b>Sada 12 – zkoušky z minulých let</b> (30 úloh podle skutečných zadání 2018–2019 a BAA010 včetně teoretických otázek, jen z probrané látky), Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. Stejné úlohy jsou v <b>Učení → Testy z minulých let</b>: u každé je zadání, tlačítko <b>Spočítat sám</b> (otevře trenažér rovnou na té úloze, kde můžeš počítat perem a nechat si výpočet zkontrolovat) a rozklikávací <b>Řešení</b>. Teoretické otázky (Greenova věta, nezávislost na cestě, postupy pro DR) najdete s odpovědmi i na úvodní stránce Učení. <b>Vzor postupu</b> (tlačítko s knihou dole mezi Nápovědou a Zkontroluj, jedním klepnutím zobrazit/skrýt): lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy se ukážou po klepnutí do pole zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Dole jsou jen hlavní tlačítka <b>Nový příklad</b>, <b>Nápověda</b>, <b>Vzor postupu</b> (kniha) a <b>Zkontroluj</b>; ostatní (krok za krokem, příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>⋯</b> vlevo od pole zprávy. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je). Přepínač <b>Kroky do sešitu</b> (nahoře vedle obtížnosti) vypne psaní nadpisů kroků a mezivýsledků do sešitu – počítáte po svém, další krok uvidíte v chatu a hotové kroky se odškrtnou v osnově.</li>
 <li><b>Písmeno = nástroj:</b> napište samostatné velké písmeno a pero na konci chvilku podržte – <b>G</b> guma, <b>F</b> fix (stačí i obrácené L „Γ“ – F bez prostřední čárky), <b>L</b> laso, <b>P</b> pero, <b>Z</b> zvýrazňovač, <b>T</b> text (stačí i L hlavou dolů a zrcadlově „┐“). Písmeno zmizí. Přiřazení změníte v Nastavení → Ovládání perem.</li>
 <li><b>Stránky na šířku:</b> pod poslední stránkou jsou tlačítka Přidat stránku / Na šířku; otočení stávající stránky je v ⋯.</li>
 <li><b>Přesný tvar:</b> nakreslete kruh, čáru, obdélník nebo trojúhelník a na konci pero podržte – tah se srovná.</li>
@@ -5590,12 +5591,13 @@ function theoRender(){
   const x=el('button',{class:'ib',title:'Zavřít','aria-label':'Zavřít'},ic('close'));x.onclick=theoClose;head.append(el('span',{class:'th-sp'}),x);
   const list=el('nav',{class:'th-list'}),main=el('article',{class:'th-main'});
   const L=THEO;let lastT='';
-  {const b=el('button',{class:(!THV.id||THV.id==='_plan')?'on':''},'<b>Plán učení a moje připravenost</b>');b.onclick=()=>{THV.id='_plan';theoRender();};list.append(b);}
+  {const b=el('button',{class:(!THV.id||THV.id==='_plan')?'on':''},'<b>Plán učení a moje připravenost</b>');b.onclick=()=>{THV.id='_plan';theoRender();};list.append(b);
+   const b2=el('button',{class:THV.id==='_testy'?'on':''},'<b>Testy z minulých let</b><br><small style="color:var(--muted)">zadání, řešení a vlastní počítání</small>');b2.onclick=()=>{THV.id='_testy';theoRender();};list.append(b2);}
   L.forEach(l=>{const tt=tutTopic(l.topic).split(' – ')[0];if(tt!==lastT){list.append(el('div',{class:'th-grp'},esc(tt)));lastT=tt;}
     const b=el('button',{class:l.id===THV.id?'on':''},esc(l.t));b.onclick=()=>{THV.id=l.id;theoRender();};list.append(b);});
   list.append(el('div',{class:'th-grp'},'Trenažéry k počítání (PDF)'));TREN.forEach((T0,i)=>{const b=el('button',{},esc(T0.t.replace('Trenažér ',''))+'<br><small style="color:var(--muted)">'+esc(T0.d)+'</small>');b.onclick=()=>{theoClose();openTren(i);};list.append(b);});
   const cur=THEO.find(l=>l.id===THV.id);
-  ov.classList.toggle('detail',!!cur||THV.id==='_plan');
+  ov.classList.toggle('detail',!!cur||THV.id==='_plan'||THV.id==='_testy');
   if(cur){
     const M=s=>{const r=tutMd(s);return r.html;};
     main.append(el('h2',{},esc(cur.t)),el('div',{class:'th-tag'},esc(tutTopic(cur.topic))));
@@ -5613,10 +5615,35 @@ function theoRender(){
     const i=L.indexOf(cur),nx=L[i+1];act.append(b1,b2);
     if(nx){const b3=el('button',{},'<span>Další téma</span>'+ic('next'));b3.onclick=()=>{THV.id=nx.id;theoRender();};act.append(b3);}
     main.append(act);
-  }else theoPlan(main);
+  }else if(THV.id==='_testy')theoTesty(main);else theoPlan(main);
   ov.append(head,el('div',{class:'th-wrap'}));ov.lastChild.append(list,main);
   mjTypeset(main).catch(()=>{});main.scrollTop=0;
 }
+/* Testy z minulých let: zadání, řešení po rozkliknutí a počítání na stránce trenažéru */
+function theoTesty(main){tutLoad();
+  const M=t=>tutMd(t).html,T12=TREN.findIndex(T0=>T0.no==='12');if(T12<0){main.append(el('p',{},'Sada není k dispozici.'));return;}
+  const T=TREN[T12];
+  main.append(el('h2',{},'Testy z minulých let'));
+  main.append(el('p',{class:'th-sm'},'Zadání ze zkoušek 2018–2019 a BAA010 (jen probraná látka). Nejdřív zkus úlohu spočítat sám, pak si rozklikni řešení. Všech '+T.u.length+' úloh je i jako PDF k tisku v Trenažérech.'));
+  const G=[['13. 12. 2018',/13\. 12\. 2018/],['7. 1. 2019',/7\. 1\. 2019/],['9. 1. 2019',/9\. 1\. 2019/],['14. 1. 2019',/14\. 1\. 2019/],['Zkouška BAA010',/BAA010/],['Teoretické otázky',/^(Greenova věta – znění|Kdy nezávisí|Postup –)/],['Další zkoušky (bez uvedeného data)',/./]];
+  const used=new Set();
+  G.forEach(([name,re])=>{
+    const items=T.u.map((u,k)=>[u,k]).filter(([u,k])=>!used.has(k)&&re.test(u.n));if(!items.length)return;items.forEach(([u,k])=>used.add(k));
+    const sec=el('section',{class:'th-sec'});sec.append(el('h3',{},esc(name)));
+    items.forEach(([u,k])=>{
+      const c=el('div',{class:'th-q th-t'});
+      const hd=el('div',{class:'th-th'});const tt=u.n.replace(/^(Zkouška|BAA010)( \d+\. \d+\. \d{4})? – /,'');hd.innerHTML='<b>'+esc(tt.charAt(0).toUpperCase()+tt.slice(1))+'</b>';c.append(hd);
+      const z=el('div',{class:'th-tz'});z.innerHTML=M(u.z);c.append(z);
+      const bar=el('div',{class:'th-act'});
+      const bs=el('button',{class:'pri'},ic('pen')+'<span>Spočítat sám</span>');bs.onclick=()=>{theoClose();openTrenAt(T12,k);};
+      const d=el('details',{class:'th-sol'});d.append(el('summary',{},'Řešení'));
+      const a=el('div',{class:'th-qa'});a.innerHTML='<p><i>Nápověda:</i> '+M(u.h)+'</p><ol>'+u.k.map(x=>'<li>'+M(x)+'</li>').join('')+'</ol>';d.append(a);
+      d.addEventListener('toggle',()=>{if(d.open)mjTypeset(a).catch(()=>{});});
+      bar.append(bs);c.append(bar,d);sec.append(c);});
+    main.append(sec);});
+}
+/* otevře trenažér rovnou na dané úloze */
+async function openTrenAt(i,k){await openTren(i);let t=0;const go=()=>{if(nb&&nb.tren===TREN[i].f&&nb.pages&&nb.pages.length>k){goToPage(k);if(typeof trenSync==='function')trenSync(false);}else if(t++<30)setTimeout(go,300);};setTimeout(go,500);}
 /* úvodní stránka Učení: jak se učit (podle výzkumů) + připravenost po tématech */
 function theoPlan(main){tutLoad();
   const M=t=>tutMd(t).html;
@@ -6194,7 +6221,7 @@ try{navigator.getBattery&&navigator.getBattery().then(b=>{const up=()=>{const lo
    po prvním otevření s internetem pak vše funguje bez připojení.
    ========================================================= */
 function offlineCapable(){return 'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname);}
-const APP_BUILD='6. 12. 2026 22:01';
+const APP_BUILD='6. 12. 2026 22:06';
 function updateBar(){if($('#updBar'))return;const b=el('div',{class:'upd-bar',id:'updBar',role:'status'},'<span>Je připravená nová verze Spanu</span>');
   const go=el('button',{class:'btn primary'},'Obnovit');go.onclick=async()=>{try{commitText();savePos();await flushSaveNow();}catch(e){}location.reload();};
   const no=el('button',{class:'ib','aria-label':'Později'},ic('close'));no.onclick=()=>b.remove();b.append(go,no);document.body.append(b);}
