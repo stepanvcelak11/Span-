@@ -630,6 +630,7 @@ body.no-tools .fbar.fc{display:none}
 .th-h3{margin:14px 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.th-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.th-topic{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.th-topic b{font-size:14px;line-height:1.25}.th-topic small{color:var(--muted);font-size:12px}.th-topic.on{border-color:var(--accent-2);background:var(--accent-soft)}.th-topic .th-fb{display:block;flex:none;width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.2);overflow:hidden}.th-topic .th-fb i{display:block;height:100%;background:var(--accent-2)}
 .th-sel{margin-top:16px;border-top:2px solid var(--accent-2);padding-top:6px}.th-selh{margin:6px 0 4px;font-size:22px}.th-how h3,.th-exs h3{margin:14px 0 8px}.th-ls{border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--surface-2)}.th-ls summary{padding:10px 12px;cursor:pointer;font-weight:650}.th-lc{padding:2px 14px 12px}.th-lc h4{margin:10px 0 4px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#8E5CF6}.th-lc h4.w{color:#c2410c}.th-lc ol,.th-lc ul{margin:0;padding-left:20px}.th-lc li{margin:3px 0}.th-lc>button{margin-top:10px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600}.th-lc>button svg{width:16px;height:16px}
 .th-pts{font-size:11.5px;font-weight:800;color:#fff;background:var(--accent-2);border-radius:8px;padding:2px 7px;margin-left:6px}.th-info{border-left:4px solid #F2A900;background:rgba(242,169,0,.12);padding:9px 12px;border-radius:8px;margin:10px 0;font-size:14px;line-height:1.45}.th-pc{color:var(--accent-2)}
+.th-lnk{display:inline-flex;align-items:center;gap:8px;margin:2px 0 10px;height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--accent-2);background:var(--accent-soft);color:var(--ink);font:inherit;font-weight:650}.th-lnk svg{width:18px;height:18px}.th-baa{border-top:2px solid var(--accent-2);margin-top:18px}.th-typ{margin:8px 0}.th-err{margin-top:10px;font-size:14px}.th-err ul{margin:4px 0 6px;padding-left:20px}.th-pt{color:var(--muted);font-size:13px}
 .th-sm{color:var(--muted);margin:0 0 8px}
 .th-rd{display:flex;flex-direction:column;gap:4px}
 .th-rr{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:10px;background:var(--surface-2)}
@@ -4537,7 +4538,7 @@ function openHelp(){
   modal('Jak ovládat Span',b=>{b.innerHTML=`<ul class="help">
 <li><b>Kolečko nástrojů:</b> přiložte pero a chvíli ho nechte stát. Kolem hrotu se objeví kolečko – přejeďte perem na nástroj, barvu nebo tloušťku a zvedněte. Boční tlačítko pera otevře kolečko okamžitě.</li>
 <li><b>Čistá obrazovka:</b> dvojklep prstem (nebo klávesa F, nebo ⋯ → Čistá obrazovka) skryje všechny lišty. Zůstane jen malé průhledné tlačítko – tažením ho přesunete, klepnutím otevřete <i>panel ovládání</i> s nástroji, barvami, tloušťkami, stránkami a nastavením. Panel jde dát i do kolečka nebo na boční tlačítko pera (Nastavení → Ovládání perem).</li>
-<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b> (v nabídce ⋯): Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: <b>Sada 12 – zkoušky z minulých let</b> (30 úloh podle skutečných zadání 2018–2019 a BAA010 včetně teoretických otázek, jen z probrané látky), Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. Stejné úlohy jsou v <b>Učení → Testy z minulých let</b>: u každé je zadání, tlačítko <b>Spočítat s AI</b> (nová stránka se zadáním a osnovou jako u klasických příkladů – kontrola, nápověda, vzor postupu, krok za krokem) nebo <b>V trenažéru (PDF)</b>; úlohy jdou řadit podle typu (vybereš téma, nahoře je obecně jak se počítá a pod tím úlohy z testů; u každého tématu je vidět, jak často se na zkouškách opakuje) nebo podle zkoušky a rozklikávací <b>Řešení</b>. Teoretické otázky (Greenova věta, nezávislost na cestě, postupy pro DR) najdete s odpovědmi i na úvodní stránce Učení. <b>Vzor postupu</b> (tlačítko s knihou dole mezi Nápovědou a Zkontroluj, jedním klepnutím zobrazit/skrýt): lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy se ukážou po klepnutí do pole zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Dole jsou jen hlavní tlačítka <b>Nový příklad</b>, <b>Nápověda</b>, <b>Vzor postupu</b> (kniha) a <b>Zkontroluj</b>; ostatní (krok za krokem, příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>⋯</b> vlevo od pole zprávy. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je). Přepínač <b>Kroky do sešitu</b> (nahoře vedle obtížnosti) vypne psaní nadpisů kroků a mezivýsledků do sešitu – počítáte po svém, další krok uvidíte v chatu a hotové kroky se odškrtnou v osnově.</li>
+<li><b>Doučování matematiky:</b> dlaždice <b>Procvičování matematiky</b> v knihovně nebo fialové tlačítko <b>Matika</b> (vpravo nahoře, v panelu ovládání nebo v ⋯). Příklady na zkoušku podle vašich cvičení – zadání se vloží na stránku, počítáte perem pod něj a <b>Zkontroluj</b> pošle výřez stránky Claudovi, který najde chybný krok. Nápověda, celý postup, nákres oblasti, výsledek. <b>Obtížnost</b> (Lehčí / Střední / Zkouška / Postupně – začne lehce, po dvou správných přidá, po dvou chybách ubere). <b>Trenažéry k počítání</b> (dlaždice v knihovně nebo v Učení): PDF sady úloh se otevřou jako sešit, počítáte do prostoru pod úlohou; doučování ví, kterou úlohu máte na stránce – <b>Zkontroluj</b>, <b>Nápověda</b> a chat o řešení. <b>Učení</b> (dlaždice v knihovně nebo ikona knihy v panelu): ke každému typu příkladu na zkoušku jak ho poznat, postup, na co si dát pozor a celý řešený příklad. <b>Nový příklad</b> založí novou stránku se zadáním a osnovou postupu v bodech; body počítáte postupně, každý zkontrolujete (v osnově se odškrtne ✓, ukázaný výsledek →). <b>Zkontroluj</b> vždy pošle celý dosavadní výpočet příkladu (i přes více stránek) – když spočítáte víc kroků najednou, odškrtnou se všechny správné a pokračuje se prvním nehotovým. <b>Krok za krokem</b> (v nabídce ⋯): Claude píše řešení po krocích do sešitu, oranžové mezikroky „teď ty“ spočítáte sami a <b>Zkontroluj</b> zkontroluje jen ten mezikrok; <b>Další krok</b> pokračuje (u nevyřešeného mezikroku ukáže jeho výsledek). Příklady ze cvičení fungují i offline, chat a kontrola jen na claude.ai. <b>Zkouškový mix</b> (výchozí režim) volí příklady střídavě z různých témat a častěji ta slabá nebo dlouho neopakovaná; úvodní stránka Učení ukazuje <b>plán učení</b> a <b>připravenost</b> po tématech (Nezačato / Procvičit / Rozjeté / Jde to / Zopakovat). Trenažéry: <b>Sada 12 – zkoušky z minulých let</b> (30 úloh podle skutečných zadání 2018–2019 a BAA010 včetně teoretických otázek, jen z probrané látky), Sada 11 – zkouška nanečisto (mix), Sada 10 – DR vyššího řádu, Sady 6–8 podle témat. Stejné úlohy jsou v <b>Učení → Testy z minulých let</b>: u každé je zadání, tlačítko <b>Spočítat s AI</b> (nová stránka se zadáním a osnovou jako u klasických příkladů – kontrola, nápověda, vzor postupu, krok za krokem) nebo <b>V trenažéru (PDF)</b>; úlohy jdou řadit podle typu (vybereš téma, nahoře je obecně jak se počítá a pod tím úlohy z testů; u každého tématu je vidět, jak často se na zkouškách opakuje) nebo podle zkoušky a rozklikávací <b>Řešení</b>. Samostatně je v Učení i <b>Vzorová zkouška BAA010</b> – všechny 4 úlohy (100 b) vyřešené krok za krokem, s nákresem, kontrolou výsledku, častými chybami a odhadem bodování. Teoretické otázky (Greenova věta, nezávislost na cestě, postupy pro DR) najdete s odpovědmi i na úvodní stránce Učení. <b>Vzor postupu</b> (tlačítko s knihou dole mezi Nápovědou a Zkontroluj, jedním klepnutím zobrazit/skrýt): lekce k tématu (postup, na co si dát pozor, řešený vzor) zůstane připnutá nahoře v panelu i při počítání; lekci jde přepnout nebo zvětšit. <b>Nápověda</b> je odstupňovaná (1. nasměrování, 2. jak krok začít, 3. celý krok); rychlé dotazy se ukážou po klepnutí do pole zprávy (Nevím, jak začít / Co je další krok? / Vysvětli jednoduše / Jak to bylo ve vzoru?). Dole jsou jen hlavní tlačítka <b>Nový příklad</b>, <b>Nápověda</b>, <b>Vzor postupu</b> (kniha) a <b>Zkontroluj</b>; ostatní (krok za krokem, příklad ze cvičení, celý postup, oblast, výsledek, zadání na stránku) jsou v nabídce <b>⋯</b> vlevo od pole zprávy. Zadání, osnovu a nadpisy kroků od doučování guma nesmaže (a při mazání výběru lasem zůstanou, pokud nevyberete jen je). Přepínač <b>Kroky do sešitu</b> (nahoře vedle obtížnosti) vypne psaní nadpisů kroků a mezivýsledků do sešitu – počítáte po svém, další krok uvidíte v chatu a hotové kroky se odškrtnou v osnově.</li>
 <li><b>Písmeno = nástroj:</b> napište samostatné velké písmeno a pero na konci chvilku podržte – <b>G</b> guma, <b>F</b> fix (stačí i obrácené L „Γ“ – F bez prostřední čárky), <b>L</b> laso, <b>P</b> pero, <b>Z</b> zvýrazňovač, <b>T</b> text (stačí i L hlavou dolů a zrcadlově „┐“). Písmeno zmizí. Přiřazení změníte v Nastavení → Ovládání perem.</li>
 <li><b>Stránky na šířku:</b> pod poslední stránkou jsou tlačítka Přidat stránku / Na šířku; otočení stávající stránky je v ⋯.</li>
 <li><b>Přesný tvar:</b> nakreslete kruh, čáru, obdélník nebo trojúhelník a na konci pero podržte – tah se srovná.</li>
@@ -5599,12 +5600,13 @@ function theoRender(){
   const list=el('nav',{class:'th-list'}),main=el('article',{class:'th-main'});
   const L=THEO;let lastT='';
   {const b=el('button',{class:(!THV.id||THV.id==='_plan')?'on':''},'<b>Plán učení a moje připravenost</b>');b.onclick=()=>{THV.id='_plan';theoRender();};list.append(b);
-   const b2=el('button',{class:THV.id==='_testy'?'on':''},'<b>Testy z minulých let</b><br><small style="color:var(--muted)">zadání, řešení a vlastní počítání</small>');b2.onclick=()=>{THV.id='_testy';theoRender();};list.append(b2);}
+   const b2=el('button',{class:THV.id==='_testy'?'on':''},'<b>Testy z minulých let</b><br><small style="color:var(--muted)">zadání, řešení a vlastní počítání</small>');b2.onclick=()=>{THV.id='_testy';theoRender();};list.append(b2);
+   const b3=el('button',{class:THV.id==='_baa'?'on':''},'<b>Vzorová zkouška BAA010</b><br><small style="color:var(--muted)">4 úlohy vyřešené krok za krokem</small>');b3.onclick=()=>{THV.id='_baa';theoRender();};list.append(b3);}
   L.forEach(l=>{const tt=tutTopic(l.topic).split(' – ')[0];if(tt!==lastT){list.append(el('div',{class:'th-grp'},esc(tt)));lastT=tt;}
     const b=el('button',{class:l.id===THV.id?'on':''},esc(l.t));b.onclick=()=>{THV.id=l.id;theoRender();};list.append(b);});
   list.append(el('div',{class:'th-grp'},'Trenažéry k počítání (PDF)'));TREN.forEach((T0,i)=>{const b=el('button',{},esc(T0.t.replace('Trenažér ',''))+'<br><small style="color:var(--muted)">'+esc(T0.d)+'</small>');b.onclick=()=>{theoClose();openTren(i);};list.append(b);});
   const cur=THEO.find(l=>l.id===THV.id);
-  ov.classList.toggle('detail',!!cur||THV.id==='_plan'||THV.id==='_testy');
+  ov.classList.toggle('detail',!!cur||THV.id==='_plan'||THV.id==='_testy'||THV.id==='_baa');
   if(cur){
     const M=s=>{const r=tutMd(s);return r.html;};
     main.append(el('h2',{},esc(cur.t)),el('div',{class:'th-tag'},esc(tutTopic(cur.topic))));
@@ -5622,9 +5624,89 @@ function theoRender(){
     const i=L.indexOf(cur),nx=L[i+1];act.append(b1,b2);
     if(nx){const b3=el('button',{},'<span>Další téma</span>'+ic('next'));b3.onclick=()=>{THV.id=nx.id;theoRender();};act.append(b3);}
     main.append(act);
-  }else if(THV.id==='_testy')theoTesty(main);else theoPlan(main);
+  }else if(THV.id==='_testy')theoTesty(main);else if(THV.id==='_baa')theoBaa(main);else theoPlan(main);
   ov.append(head,el('div',{class:'th-wrap'}));ov.lastChild.append(list,main);
   mjTypeset(main).catch(()=>{});main.scrollTop=0;
+}
+
+/* Vzorově vyřešená zkouška BAA010 (4 úlohy, 100 b) – podrobné postupy */
+const BAA_TEST={tasks:[
+ {b:20,tp:'dvoj',n:'Dvojný integrál přes oblast mezi parabolou a přímkou',
+  z:R`Zakreslete integrační oblast ohraničenou křivkami $x+y-4=0$, $x^2-y+2=0$ a vypočtěte následující integrál: $\displaystyle\iint_\Omega x\,dx\,dy$.`,
+  typ:R`Dvojný integrál přes oblast zadanou křivkami ⇒ nejdřív **nákres**, potom **průsečíky**, potom meze elementární oblasti.`,
+  k:[['Nakresli obě křivky',R`Přímka $x+y-4=0\Rightarrow y=4-x$ prochází body $[0;4]$ a $[4;0]$. Parabola $x^2-y+2=0\Rightarrow y=x^2+2$ má vrchol $[0;2]$ a větve nahoru. Tabulka pro kontrolu: pro $x=-2,-1,0,1$ vyjde u paraboly $y=6,3,2,3$ a u přímky $y=6,5,4,3$.`],
+   ['Najdi průsečíky',R`Porovnej pravé strany: $x^2+2=4-x\Rightarrow x^2+x-2=0\Rightarrow(x+2)(x-1)=0$. Tedy $x=-2$ (bod $[-2;6]$) a $x=1$ (bod $[1;3]$). To jsou meze pro $x$.`],
+   ['Urči, která křivka je nahoře',R`Dosaď třeba $x=0$: parabola dává $y=2$, přímka $y=4$. Přímka je tedy **horní** hranice, parabola **dolní**. Oblast: $-2\le x\le1,\ \ x^2+2\le y\le4-x$.`],
+   ['Zapiš dvojný integrál',R`$\displaystyle\iint_\Omega x\,dx\,dy=\int_{-2}^{1}\int_{x^2+2}^{4-x}x\,dy\,dx$.`],
+   ['Vnitřní integrál podle $y$',R`Při integraci podle $y$ je $x$ konstanta, vytáhne se před závorku: $\displaystyle\int_{x^2+2}^{4-x}x\,dy=x\,\big[y\big]_{x^2+2}^{4-x}=x\,(4-x-x^2-2)=x(2-x-x^2)=2x-x^2-x^3$.`],
+   ['Vnější integrál podle $x$',R`$\displaystyle\int_{-2}^{1}(2x-x^2-x^3)\,dx=\Big[x^2-\frac{x^3}{3}-\frac{x^4}{4}\Big]_{-2}^{1}$.`],
+   ['Dosaď meze',R`Horní mez $x=1$: $1-\frac13-\frac14=\frac{12-4-3}{12}=\frac{5}{12}$. Dolní mez $x=-2$: $(-2)^2-\frac{(-2)^3}{3}-\frac{(-2)^4}{4}=4+\frac83-4=\frac83$.`],
+   ['Odečti (horní − dolní)',R`$\frac{5}{12}-\frac83=\frac{5}{12}-\frac{32}{12}=-\frac{27}{12}=-\frac94$.`]],
+  v:R`-\frac94`,
+  chk:R`Záporný výsledek je v pořádku: větší a vyšší část oblasti leží v $x<0$, kde je integrovaná funkce $x$ záporná.`,
+  err:[R`Prohozené meze nebo odečtení „dolní − horní“.`,R`Znaménka mocnin záporného čísla: $(-2)^3=-8$, $(-2)^4=16$.`,R`Zapomenutý znak u $-x^3$ nebo u $-x^2$ při roznásobení $x(2-x-x^2)$.`],
+  pts:R`nákres a průsečíky 6 b · meze integrálu 4 b · vnitřní integrál 4 b · vnější integrál 4 b · dosazení a výsledek 2 b`,
+  plain:'Zakreslete integrační oblast ohraničenou křivkami x + y − 4 = 0, x² − y + 2 = 0 a vypočtěte ∬_Ω x dx dy.',res:'−9/4'},
+ {b:25,tp:'kriv1',n:'Křivkový integrál 1. druhu po prostorové křivce',
+  z:R`Vypočtěte křivkový integrál funkce $xyz\,ds$, kde $\ell:\ \vec r=t\cdot\vec i+\dfrac{\sqrt8\,t^{3/2}}{3}\cdot\vec j+\dfrac12t^2\,\vec k$, od $A=[0;0;0]$ do $B=\big[1;\tfrac13\sqrt8;\tfrac12\big]$.`,
+  typ:R`V integrálu je **$ds$** (ne $dx,dy,dz$) ⇒ křivkový integrál **1. druhu**: $\displaystyle\int_\ell f\,ds=\int_a^b f(\vec r(t))\,|\vec r\,'(t)|\,dt$. (Na fotce je $y$-složka špatně čitelná; z koncového bodu $B$ vychází $y=\frac{\sqrt8}{3}t^{3/2}$. Při jiném zadání je postup stejný.)`,
+  k:[['Zjisti meze parametru',R`Začátek $A=[0;0;0]$ dává $t=0$. Konec: $x=t=1\Rightarrow t=1$; kontrola: $y=\frac{\sqrt8}{3}\cdot1=\frac13\sqrt8$ ✓, $z=\frac12\cdot1=\frac12$ ✓. Tedy $t\in\langle0;1\rangle$.`],
+   ['Zapiš složky křivky',R`$x=t,\quad y=\frac{\sqrt8}{3}\,t^{3/2}=\frac{2\sqrt2}{3}\,t^{3/2},\quad z=\frac{t^2}{2}$ (použij $\sqrt8=2\sqrt2$).`],
+   ['Zderivuj podle $t$',R`$\dot x=1$; $\ \dot y=\frac{2\sqrt2}{3}\cdot\frac32\,t^{1/2}=\sqrt2\,t^{1/2}$; $\ \dot z=t$.`],
+   ['Spočítej délkový element $ds$',R`$|\vec r\,'|=\sqrt{\dot x^2+\dot y^2+\dot z^2}=\sqrt{1+2t+t^2}=\sqrt{(1+t)^2}=1+t$ (pro $t\ge0$). Tedy $ds=(1+t)\,dt$. Pod odmocninou vždy vyjde úplný čtverec – když ne, hledej chybu v derivacích.`],
+   ['Dosaď do funkce $f=xyz$',R`$f(\vec r(t))=t\cdot\frac{2\sqrt2}{3}t^{3/2}\cdot\frac{t^2}{2}=\frac{\sqrt2}{3}\,t^{1+\frac32+2}=\frac{\sqrt2}{3}\,t^{9/2}$ (exponenty se sčítají: $1+1{,}5+2=4{,}5$; čísla: $\frac{2\sqrt2}{3}\cdot\frac12=\frac{\sqrt2}{3}$).`],
+   ['Sestav integrál',R`$\displaystyle\int_\ell xyz\,ds=\int_0^1\frac{\sqrt2}{3}\,t^{9/2}\,(1+t)\,dt=\frac{\sqrt2}{3}\int_0^1\big(t^{9/2}+t^{11/2}\big)\,dt$.`],
+   ['Zintegruj',R`$\int t^{9/2}dt=\frac{t^{11/2}}{11/2}=\frac{2}{11}t^{11/2}$ a $\int t^{11/2}dt=\frac{2}{13}t^{13/2}$. Na $\langle0;1\rangle$ zbude $\frac2{11}+\frac2{13}=\frac{26+22}{143}=\frac{48}{143}$.`],
+   ['Vynásob konstantou',R`$\frac{\sqrt2}{3}\cdot\frac{48}{143}=\frac{16\sqrt2}{143}\approx0{,}158$.`]],
+  v:R`\frac{16\sqrt2}{143}`,
+  chk:R`Výsledek je malé kladné číslo – souhlasí: $xyz\ge0$ a křivka je krátká (délka $\int_0^1(1+t)\,dt=\frac32$, hodnoty $xyz$ jsou na ní mezi $0$ a $\frac{\sqrt8}{6}$).`,
+  err:[R`Zapomenutý délkový element $|\vec r\,'|$ (integrál $\int xyz\,dt$ je špatně).`,R`Chyba v derivaci $t^{3/2}$: vychází $\frac32t^{1/2}$.`,R`Sčítání zlomků $\frac2{11}+\frac2{13}$ – společný jmenovatel $143$.`],
+  pts:R`parametrizace a meze 5 b · derivace a $ds$ 8 b · dosazení do $f$ 4 b · integrál a výsledek 8 b`,
+  plain:'Vypočtěte křivkový integrál funkce xyz ds, kde ℓ: r(t) = (t, (√8/3)·t^(3/2), t²/2), t ∈ ⟨0;1⟩ (od A = [0;0;0] do B = [1; √8/3; 1/2]).',res:'16√2/143'},
+ {b:30,tp:'cesta',n:'Nezávislost na cestě a potenciál v prostoru',
+  z:R`Ověřte, že daný integrál nezávisí na integrační cestě a určete jeho hodnotu od bodu $A$ do bodu $B$: $\displaystyle\int_\gamma\frac1x\,dx-\Big(\frac{z}{y^2}+\frac1{1+y^2}\Big)dy+\Big(\frac1y-\frac1{z^2}\Big)dz$, $\ A=[1;-1;2]$, $B=[1;3;2]$.`,
+  typ:R`Křivkový integrál **2. druhu** v prostoru + slova „nezávisí na cestě“ ⇒ třikrát zkontroluj podmínku $\operatorname{rot}\vec F=\vec 0$, najdi **potenciál $V$** a spočítej $V(B)-V(A)$.`,
+  k:[['Pojmenuj složky pole',R`$P=\frac1x,\qquad Q=-\frac{z}{y^2}-\frac{1}{1+y^2},\qquad R=\frac1y-\frac1{z^2}$.`],
+   ['Ověř nezávislost: $\operatorname{rot}\vec F=\vec0$',R`$R_y-Q_z=-\frac1{y^2}-\Big(-\frac1{y^2}\Big)=0$; $\ P_z-R_x=0-0=0$; $\ Q_x-P_y=0-0=0$. Všechny tři složky jsou nulové ⇒ integrál **nezávisí na cestě** a pole má potenciál.`],
+   ['Potenciál – 1. krok: integruj $P$ podle $x$',R`$V=\int\frac1x\,dx=\ln|x|+g(y,z)$ (místo konstanty je neznámá funkce $y,z$).`],
+   ['Potenciál – 2. krok: $V_y=Q$',R`$V_y=g_y$ musí být rovno $Q$: $g_y=-\frac{z}{y^2}-\frac1{1+y^2}$. Integruj podle $y$: $g=\frac{z}{y}-\arctan y+h(z)$ (kontrola: $\big(\frac zy\big)_y=-\frac z{y^2}$ ✓).`],
+   ['Potenciál – 3. krok: $V_z=R$',R`$V_z=\frac1y+h'(z)$ musí být rovno $R=\frac1y-\frac1{z^2}$ ⇒ $h'(z)=-\frac1{z^2}$ ⇒ $h(z)=\frac1z$.`],
+   ['Zapiš potenciál a zkontroluj',R`$V=\ln|x|+\frac zy-\arctan y+\frac1z$. Zkouška derivací: $V_x=\frac1x$ ✓, $V_y=-\frac z{y^2}-\frac1{1+y^2}$ ✓, $V_z=\frac1y-\frac1{z^2}$ ✓.`],
+   ['Dosaď body',R`$V(B)=V(1;3;2)=\ln1+\frac23-\arctan3+\frac12=\frac76-\arctan3$. $\ V(A)=V(1;-1;2)=0+\frac{2}{-1}-\arctan(-1)+\frac12=-2+\frac\pi4+\frac12=-\frac32+\frac\pi4$.`],
+   ['Odečti',R`$V(B)-V(A)=\frac76-\arctan3+\frac32-\frac\pi4=\frac{7+9}{6}-\arctan3-\frac\pi4=\frac83-\arctan3-\frac\pi4\approx0{,}63$.`]],
+  v:R`\frac83-\arctan3-\frac\pi4`,
+  chk:R`$\arctan(-1)=-\frac\pi4$, $\arctan3\approx1{,}249$: $2{,}667-1{,}249-0{,}785\approx0{,}633$. **Poznámka k oboru:** pole není definované pro $y=0$ a $z=0$ a body $A$, $B$ mají $y$ opačných znamének. Na zkoušce se obvykle jen dosadí do potenciálu; kdyby se ptali, napiš, že potenciál platí na oblastech $y\neq0,\ z\neq0$.`,
+  err:[R`Zapomenutý minus u $Q$ (závorka s minusem před celým členem).`,R`Při hledání $g$ zapomenutá funkce $h(z)$ – bez ní nevyjde třetí rovnice.`,R`$\arctan(-1)=-\frac\pi4$, ne $+\frac\pi4$; dosazení $z/y$ pro $y=-1$ dává $-2$.`],
+  pts:R`ověření rot 8 b · hledání potenciálu 12 b · dosazení bodů 6 b · výsledek 4 b`,
+  plain:"Ověřte, že daný integrál nezávisí na integrační cestě a určete jeho hodnotu od A do B: ∫ (1/x) dx − (z/y² + 1/(1+y²)) dy + (1/y − 1/z²) dz, A = [1;−1;2], B = [1;3;2].",res:'8/3 − arctan 3 − π/4'},
+ {b:25,tp:'drn',n:'Homogenní lineární DR 3. řádu s konstantními koeficienty',
+  z:R`Nalezněte obecné řešení diferenciální rovnice $y'''+2y''=0$.`,
+  typ:R`Lineární DR vyššího řádu, **pravá strana $0$**, konstantní koeficienty ⇒ **charakteristická rovnice** ($y^{(k)}\to\lambda^k$).`,
+  k:[['Napiš charakteristickou rovnici',R`$y'''\to\lambda^3,\ y''\to\lambda^2$ (člen s $y$ ani $y'$ v rovnici není, tedy koeficienty $0$): $\ \lambda^3+2\lambda^2=0$.`],
+   ['Rozlož (vytkni)',R`Vytkni nejnižší mocninu: $\lambda^2(\lambda+2)=0$.`],
+   ['Přečti kořeny a jejich násobnost',R`$\lambda^2=0\Rightarrow\lambda_{1,2}=0$ (**dvojnásobný** kořen); $\ \lambda+2=0\Rightarrow\lambda_3=-2$ (jednoduchý). Součet násobností $2+1=3$ = řád rovnice ✓.`],
+   ['Sestav fundamentální systém',R`Dvojnásobný kořen $0$: $e^{0\cdot x}=1$ a $x\cdot e^{0\cdot x}=x$. Kořen $-2$: $e^{-2x}$. Systém: $1,\ x,\ e^{-2x}$ (tři funkce jako řád).`],
+   ['Zapiš obecné řešení',R`$y=C_1+C_2x+C_3e^{-2x}$, $C_1,C_2,C_3\in\mathbb R$.`],
+   ['Zkouška (volitelná)',R`$y'=C_2-2C_3e^{-2x}$, $y''=4C_3e^{-2x}$, $y'''=-8C_3e^{-2x}$. Dosazení: $y'''+2y''=-8C_3e^{-2x}+8C_3e^{-2x}=0$ ✓.`]],
+  v:R`y=C_1+C_2x+C_3e^{-2x}`,
+  chk:R`Počet konstant = řád rovnice (3). Kdyby chybělo $C_2x$, zapomněl bys násobnost kořene $0$.`,
+  err:[R`Zapomenutá násobnost: kořen $0$ je dvojnásobný, tedy $1$ **a** $x$.`,R`Znaménko kořene: $\lambda+2=0\Rightarrow\lambda=-2$ (v exponentu $e^{-2x}$).`,R`Řád rovnice a počet konstant se musí shodovat.`],
+  pts:R`char. rovnice 8 b · kořeny a násobnost 7 b · fundamentální systém 5 b · obecné řešení 5 b`,
+  plain:"Nalezněte obecné řešení diferenciální rovnice y‴ + 2y″ = 0.",res:'y = C₁ + C₂x + C₃e⁻²ˣ'}
+]};
+function theoBaa(main){tutLoad();const M=t=>tutMd(t).html;
+  main.append(el('h2',{},'Zkouška BAA010 – vzorově vyřešená'));
+  main.append(el('p',{class:'th-sm'},'Čtyři úlohy ze zkoušky BAA010 (celkem 100 b) rozepsané krok za krokem. Doporučení: zadání si nejdřív zkus spočítat sám (tlačítko „Spočítat s AI“ otevře stránku se zadáním a AI ti poradí a zkontroluje postup), a teprve potom porovnej s tímto řešením. Rozdělení bodů u každé úlohy je můj odhad – učitel může bodovat jinak.'));
+  BAA_TEST.tasks.forEach((t,ti)=>{
+    const sec=el('section',{class:'th-sec th-baa'});
+    sec.append(el('h3',{},'Úloha '+(ti+1)+' · '+t.b+' b · '+esc(t.n)));
+    const z=el('div',{class:'th-z'});z.innerHTML='<b>Zadání:</b> '+M(t.z);sec.append(z);
+    const ty=el('p',{class:'th-typ'});ty.innerHTML='<b>Jak poznám typ:</b> '+M(t.typ);sec.append(ty);
+    t.k.forEach((k,i)=>{const d=el('div',{class:'th-step'});d.innerHTML='<div class="th-n">'+(i+1)+'</div><div><b>'+M(k[0])+'</b><div>'+M(k[1])+'</div></div>';sec.append(d);});
+    const v=el('div',{class:'th-res'});v.innerHTML=M('**Výsledek:** $'+t.v+'$')+'<div style="margin-top:6px">'+M(t.chk)+'</div>';sec.append(v);
+    const er=el('div',{class:'th-err'});er.innerHTML='<b>Kde se nejčastěji chybuje:</b><ul>'+t.err.map(x=>'<li>'+M(x)+'</li>').join('')+'</ul><div class="th-pt"><b>Orientační rozdělení bodů:</b> '+M(t.pts)+'</div>';sec.append(er);
+    const act=el('div',{class:'th-act'});const b=el('button',{class:'pri'},ic('study')+'<span>Spočítat s AI</span>');
+    b.onclick=()=>testSolveRaw(t.tp,t.plain,t.res,'zkouška BAA010',t.k.map((k,i)=>(i+1)+'. '+k[0]+': '+k[1]).join(' '));act.append(b);sec.append(act);main.append(sec);});
 }
 /* Testy z minulých let: zadání, řešení po rozkliknutí a počítání na stránce trenažéru */
 function theoTesty(main){tutLoad();
@@ -5632,6 +5714,7 @@ function theoTesty(main){tutLoad();
   const T=TREN[T12],mode=THV.tm||'typ';
   main.append(el('h2',{},'Testy z minulých let'));
   main.append(el('p',{class:'th-sm'},'Zadání ze 9 zkoušek 2018–2019 a BAA010 (jen probraná látka), '+T.u.length+' úloh. Řešení je po rozkliknutí; počítat můžeš s AI (nová stránka se zadáním a osnovou jako u klasických příkladů) nebo v PDF trenažéru.'));
+  {const bl=el('button',{class:'th-lnk'},ic('book')+'<span>Vzorově vyřešená zkouška BAA010 (4 úlohy, 100 b)</span>');bl.onclick=()=>{THV.id='_baa';theoRender();};main.append(bl);}
   const seg=el('div',{class:'th-seg',role:'group','aria-label':'Řazení'});
   [['typ','Podle typu úlohy'],['test','Podle zkoušky']].forEach(([k,l])=>{const b=el('button',{class:mode===k?'on':''},l);b.onclick=()=>{THV.tm=k;theoRender();};seg.append(b);});main.append(seg);
   /* [název, výskytů, témata, součet bodů z 5 zkoušek s body (380 b), typické body] */
@@ -5686,9 +5769,10 @@ function theoTesty(main){tutLoad();
 }
 /* úloha z testu → klasický příklad: nová stránka se zadáním a osnovou, kontrola, nápověda, vzor postupu, krok za krokem */
 function texPlain(t){return t.replace(/\\displaystyle|\\,|\\ |\;|\\!|\\left|\\right|\\big|\\Big/g,'').replace(/\\iiint/g,'∭').replace(/\\iint/g,'∬').replace(/\\oint/g,'∮').replace(/\\int/g,'∫').replace(/\\le(q)?\b/g,'≤').replace(/\\ge(q)?\b/g,'≥').replace(/\\pi/g,'π').replace(/\\Omega/g,'Ω').replace(/\\varphi/g,'φ').replace(/\\sqrt/g,'√').replace(/\\cdot/g,'·').replace(/\\vec\{?([A-Za-z])\}?/g,'$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\dfrac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\(lt|gt)\s*/g,m=>m.includes('lt')?'<':'>').replace(/\\(?:in)\b/g,'∈').replace(/\\langle/g,'⟨').replace(/\\rangle/g,'⟩').replace(/[$]/g,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();}
-async function testSolve(T,k){const u=T.u[k];theoClose();tutLoad();
-  TUT_FORCE=[u.tp,texPlain(u.z),texPlain(u.h),'zkouška z minulých let',u.k.map((x,i)=>(i+1)+'. '+x).join(' ')];
-  TUT.ref=true;{const l=THEO.find(x=>x.topic===u.tp);if(l){TUT.refId=l.id;TUT.refTopic=u.tp;}}tutSave();
+async function testSolve(T,k){const u=T.u[k];return testSolveRaw(u.tp,texPlain(u.z),texPlain(u.h),'zkouška z minulých let',u.k.map((x,i)=>(i+1)+'. '+x).join(' '));}
+async function testSolveRaw(tp,zad,res,src,post){theoClose();tutLoad();
+  TUT_FORCE=[tp,zad,res,src,post];
+  TUT.ref=true;{const l=THEO.find(x=>x.topic===tp);if(l){TUT.refId=l.id;TUT.refTopic=tp;}}tutSave();
   if(!nb||!nb.tutor)await openMathPractice();else tutOpen();
   setTimeout(()=>tutNew(true),nb&&nb.tutor?400:700);}
 /* otevře trenažér rovnou na dané úloze */
@@ -6270,7 +6354,7 @@ try{navigator.getBattery&&navigator.getBattery().then(b=>{const up=()=>{const lo
    po prvním otevření s internetem pak vše funguje bez připojení.
    ========================================================= */
 function offlineCapable(){return 'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname);}
-const APP_BUILD='6. 12. 2026 22:51';
+const APP_BUILD='7. 12. 2026 14:45';
 function updateBar(){if($('#updBar'))return;const b=el('div',{class:'upd-bar',id:'updBar',role:'status'},'<span>Je připravená nová verze Spanu</span>');
   const go=el('button',{class:'btn primary'},'Obnovit');go.onclick=async()=>{try{commitText();savePos();await flushSaveNow();}catch(e){}location.reload();};
   const no=el('button',{class:'ib','aria-label':'Později'},ic('close'));no.onclick=()=>b.remove();b.append(go,no);document.body.append(b);}
